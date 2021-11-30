@@ -9,7 +9,7 @@ public class Admin extends User{
         super(username, password);
     }
 
-    public ArrayList<Accommodation> searchAccom()
+/*    public ArrayList<Accommodation> searchAccom()
     {
 
     }
@@ -35,11 +35,11 @@ public class Admin extends User{
 
     public void sendMessage(String username)
     {
-        /*user a=new User()
+        *//*user a=new User()
         a=searchUser(username)
         a.addmessage("
-         */
-    }
+         *//*
+    }*/
 
 
 

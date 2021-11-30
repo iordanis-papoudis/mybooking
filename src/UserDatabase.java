@@ -1,7 +1,7 @@
 import java.util.HashMap;
 
 public class UserDatabase {
-    private HashMap<String ,String> userdb;
+    HashMap<String ,String> userdb;
 
     public UserDatabase()
     {
@@ -18,14 +18,14 @@ public class UserDatabase {
        }
        return false;
   */
-
+        return true;
 
     }
 
-    public  searchUser(String username)
+    /*public  searchUser(String username)
     {
 
-    }
+    }*/
 
 
 

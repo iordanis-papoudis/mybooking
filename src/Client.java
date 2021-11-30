@@ -9,14 +9,15 @@ public class Client extends User{
 
 
 
-    public Client(String username,String password)
+    public Client(String username,String password, String address)
     {
         super(username, password);
+        this.address = address;
     }
 
 
 
-    public ArrayList<Accommodation> searchAccom()
+/*    public ArrayList<Accommodation> searchAccom()
     {
 
     }
@@ -33,7 +34,7 @@ public class Client extends User{
     public void addMessage(String s)
     {
 
-    }
+    }*/
 
 
 
