@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 
 public class Provider extends User {
-    private static AccomDatabase accomDB;
     private String area;
     private int totalReservations;
     private int totalCancels;
@@ -18,37 +17,58 @@ public class Provider extends User {
         messages = new ArrayList<>();
     }
 
-    private static void accomDBInit() {
-        accomDB = new AccomDatabase();
-    }
-
-    public void addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi)
+    public void addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, AccomDatabase accomDB)
     {
         Accommodation accom = new Accommodation(photos, price, squareMetres, parkingSpace, wifi);
         accom.setProvider(this.getUsername());
         accom.setId(++accomCounter);
         accomDB.add(accom);
-        accomDB.displayAccom();
-        System.out.println();
+        /*accomDB.displayAccom();
+        System.out.println();*/
 
     }
 
-    public void editAccom()
+    public void editAccom(int id, boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, AccomDatabase accomDB)
     {
-
+            Accommodation accom = accomDB.searchAccom(id, this.getUsername());
+        if (accom != null) {
+            accom.setPhotos(photos);
+            accom.setPrice(price);
+            accom.setSquareMetres(squareMetres);
+            accom.setParkingSpace(parkingSpace);
+            accom.setWifi(wifi);
+        }
     }
 
-    public boolean deleteAccom()
-    {
-        return true;
+    public boolean deleteAccom(int id, AccomDatabase accomDB) {
+        Accommodation accom = accomDB.searchAccom(id, this.getUsername());
+        if (accom != null) {
+            accomDB.remove(accom);
+            return true;
+        }
+        return false;
     }
-    public ArrayList<Accommodation> searchAccomm()
+
+    public Accommodation searchAccom(int id, AccomDatabase accomDB) {
+        if (accomDB != null) {
+            return accomDB.searchAccom(id, this.getUsername());
+        }
+        return null;
+    }
+
+    public ArrayList<Accommodation> searchAccomm()  //with filters
     {
         return  null;
     }
-    public void displayAccom()
-    {
 
+
+    public void displayAccom(AccomDatabase accomDB)
+    {
+        if (accomDB != null) {
+            for (Accommodation accom : accomDB.searchAccom(this.getUsername())) {
+                System.out.println(accom);
+            }
+        }
     }
 
 }
