@@ -1,33 +1,33 @@
 import java.util.ArrayList;
 
 public class AccomDatabase {
-    ArrayList<Accommodation> AccomDB;
+    ArrayList<Accommodation> accomDB;
 
     public AccomDatabase(){
-        AccomDB = new ArrayList<>();
+        accomDB = new ArrayList<>();
     }
 
     public void add(Accommodation accom) {
-        AccomDB.add(accom);
+        accomDB.add(accom);
     }
 
     public void displayAccom() {
-        for (Accommodation accom : AccomDB) {
+        for (Accommodation accom : accomDB) {
             System.out.println(accom.getPrice());
         }
     }
 
     public Accommodation searchAccom(int id, String username) {
-        for (Accommodation accom : AccomDB) {
+        for (Accommodation accom : accomDB) {
             if ((accom.getId() == id) && accom.getProvider().equals(username)) {
                 return accom;
             }
         }
         return null;
     }
-    public ArrayList<Accommodation> searchAccom(String username) {
+    public ArrayList<Accommodation> searchAccomProvider(String username) {
         ArrayList<Accommodation> accomList = new ArrayList<>();
-        for (Accommodation accom : AccomDB) {
+        for (Accommodation accom : accomDB) {
             if (accom.getProvider().equals(username)) {
                 accomList.add(accom);
             }
@@ -35,7 +35,21 @@ public class AccomDatabase {
         return accomList;
     }
 
+    public ArrayList<Accommodation> searchAccomClient(boolean photos, boolean parkingSpace, boolean wifi)
+    {
+        ArrayList<Accommodation> accomList = new ArrayList<>();
+        for (Accommodation accom : accomDB)
+        {
+              if(accom.hasPhotos()==photos && accom.hasParkingSpace()==parkingSpace && accom.hasWifi()==wifi && accom.isAvailable())
+              {
+                  accomList.add(accom);
+              }
+        }
+        return accomList;
+    }
+
+
     public void remove(Accommodation accom) {
-        AccomDB.remove(accom);
+        accomDB.remove(accom);
     }
 }

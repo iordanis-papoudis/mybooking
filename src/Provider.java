@@ -1,7 +1,9 @@
 import java.util.ArrayList;
 
 public class Provider extends User {
-    private String area;
+
+
+    private final String area;
     private int totalReservations;
     private int totalCancels;
     private int accomCounter;
@@ -17,10 +19,34 @@ public class Provider extends User {
         messages = new ArrayList<>();
     }
 
+    public void setTotalReservations(int totalReservations) {
+        this.totalReservations = totalReservations;
+    }
+
+    public void setTotalCancels(int totalCancels) {
+        this.totalCancels = totalCancels;
+    }
+
+    public int getTotalReservations() {
+        return totalReservations;
+    }
+
+    public int getTotalCancels() {
+        return totalCancels;
+    }
+
+
+    public String getArea()
+    {
+        return area;
+    }
+
+
+
     public void addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, AccomDatabase accomDB)
     {
         Accommodation accom = new Accommodation(photos, price, squareMetres, parkingSpace, wifi);
-        accom.setProvider(this.getUsername());
+        accom.setProvider(this);
         accom.setId(++accomCounter);
         accomDB.add(accom);
         /*accomDB.displayAccom();
@@ -65,10 +91,15 @@ public class Provider extends User {
     public void displayAccom(AccomDatabase accomDB)
     {
         if (accomDB != null) {
-            for (Accommodation accom : accomDB.searchAccom(this.getUsername())) {
+            for (Accommodation accom : accomDB.searchAccomProvider(this.getUsername())) {
                 System.out.println(accom);
             }
         }
+    }
+
+    public void addMessage(String s)
+    {
+
     }
 
 }

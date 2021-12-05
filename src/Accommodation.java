@@ -7,7 +7,7 @@ public class Accommodation {
     private boolean parkingSpace;
     private boolean wifi;
     private String currentClient;
-    private String provider;
+    private Provider provider;
     private int id;
 
     public Accommodation(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi) {
@@ -78,11 +78,11 @@ public class Accommodation {
         this.currentClient = currentClient;
     }
 
-    public String getProvider() {
+    public Provider getProvider() {
         return provider;
     }
 
-    public void setProvider(String provider) {
+    public void setProvider(Provider provider) {
         this.provider = provider;
     }
 

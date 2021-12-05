@@ -1,31 +1,26 @@
-import java.util.HashMap;
+import java.util.ArrayList;
 
 public class UserDatabase {
-    HashMap<String ,String> userdb;
+    ArrayList<User> userDB;
 
     public UserDatabase()
     {
-        userdb= new HashMap<>();
+        userDB = new ArrayList<>();
     }
 
-    public boolean add(String username,String password)
+    public void add(String username,String password)
     {
-/*       if (!userdb.containsKey(username))
-       {
-           userdb.put(username,password);
-
-           return true;
-       }
-       return false;
-  */
-        return true;
-
+        userDB.add(new User(username,password));
     }
 
-    /*public  searchUser(String username)
-    {
-
-    }*/
+    public User searchUser(String aUsername) {
+        for (User user : userDB) {
+            if (user.getUsername().equals(aUsername)) {
+                return user;
+            }
+        }
+        return null;
+    }
 
 
 
