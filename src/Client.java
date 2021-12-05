@@ -8,7 +8,6 @@ public class Client extends User{
     private ArrayList<String> messages;
 
 
-
     public Client(String username,String password, String address)
     {
         super(username, password);
@@ -18,6 +17,10 @@ public class Client extends User{
         messages = new ArrayList<>();
     }
 
+    public String getLocation()
+    {
+        return address;
+    }
 
 
    public ArrayList<Accommodation> searchAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,String area,AccomDatabase accomDB)
@@ -43,7 +46,7 @@ public class Client extends User{
     {
         for (Accommodation accom: accomList)
         {
-            if(accom.getProvider().getArea().equals(area))
+            if(accom.getProvider().getLocation().equals(area))
             {
                 accomList.remove(accom);
             }

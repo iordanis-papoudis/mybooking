@@ -13,13 +13,13 @@ public class AccomDatabase {
 
     public void displayAccom() {
         for (Accommodation accom : accomDB) {
-            System.out.println(accom.getPrice());
+            accom.displayAccom();
         }
     }
 
     public Accommodation searchAccom(int id, String username) {
         for (Accommodation accom : accomDB) {
-            if ((accom.getId() == id) && accom.getProvider().equals(username)) {
+            if ((accom.getId() == id) && accom.getProvider().getUsername().equals(username)) {
                 return accom;
             }
         }
@@ -28,7 +28,7 @@ public class AccomDatabase {
     public ArrayList<Accommodation> searchAccomProvider(String username) {
         ArrayList<Accommodation> accomList = new ArrayList<>();
         for (Accommodation accom : accomDB) {
-            if (accom.getProvider().equals(username)) {
+            if (accom.getProvider().getUsername().equals(username)) {
                 accomList.add(accom);
             }
         }

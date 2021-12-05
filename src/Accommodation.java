@@ -93,4 +93,40 @@ public class Accommodation {
     public void setId(int id) {
         this.id = id;
     }
+
+    public void displayAccom()
+    {
+        System.out.println("Accommodation " + getId() +" by "+ getProvider().getUsername() + " :");
+        System.out.println();
+
+        System.out.println("Price: " + getPrice());
+
+        System.out.println("Square Metres: " + getSquareMetres());
+
+        if(hasPhotos())
+            System.out.println("Photos: Available");
+        else
+            System.out.println("Photos: Unavailable");
+
+        if(hasWifi())
+            System.out.println("Wifi: Available");
+        else
+            System.out.println("Wifi: Unavailable");
+
+        if(hasParkingSpace())
+            System.out.println("Parking Space: Available");
+        else
+            System.out.println("Parking Space: Unavailable");
+
+        if(isAvailable())
+            System.out.println("Availability: Free");
+        else
+        {
+            System.out.println("Availability: Reserved");
+            System.out.println("Current Client: " + getCurrentClient());
+        }
+        System.out.println();
+
+    }
+
 }

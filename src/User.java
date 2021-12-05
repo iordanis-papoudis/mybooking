@@ -26,6 +26,13 @@ public class User {
         return password;
     }
 
+    public String getLocation()
+    {
+        return null;
+    }
+
+
+
 
 
 

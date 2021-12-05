@@ -36,7 +36,7 @@ public class Provider extends User {
     }
 
 
-    public String getArea()
+    public String getLocation()
     {
         return area;
     }
@@ -92,7 +92,7 @@ public class Provider extends User {
     {
         if (accomDB != null) {
             for (Accommodation accom : accomDB.searchAccomProvider(this.getUsername())) {
-                System.out.println(accom);
+                accom.displayAccom();
             }
         }
     }

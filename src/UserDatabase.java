@@ -8,9 +8,9 @@ public class UserDatabase {
         userDB = new ArrayList<>();
     }
 
-    public void add(String username,String password)
+    public void add(User user)
     {
-        userDB.add(new User(username,password));
+        userDB.add(user);
     }
 
     public User searchUser(String aUsername) {

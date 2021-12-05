@@ -9,7 +9,7 @@ public class Admin extends User{
         super(username, password);
     }
 
-/*    public ArrayList<Accommodation> searchAccom()
+/*  public ArrayList<Accommodation> searchAccom()
     {
 
     }
