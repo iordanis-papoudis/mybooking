@@ -22,6 +22,22 @@ public class UserDatabase {
         return null;
     }
 
+    public void displayUsers () {
+        for (User user : userDB) {
+            System.out.println(user.getUsername());
+        }
+    }
 
-
+    public boolean login(String username, String password) {
+        User user = searchUser(username);
+        if (user != null) {
+            if (user.getPassword().equals(password)) {
+                return true;
+            }
+            System.out.println("Incorrect Password!");
+            return false;
+        }
+        System.out.println("Incorrect Username!");
+        return false;
+    }
 }

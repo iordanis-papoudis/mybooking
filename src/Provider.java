@@ -7,7 +7,6 @@ public class Provider extends User {
     private int totalReservations;
     private int totalCancels;
     private int accomCounter;
-    private ArrayList<String> messages;
 
     public Provider(String username, String password, String area)
     {
@@ -16,7 +15,26 @@ public class Provider extends User {
         this.totalReservations = 0;
         this.totalCancels = 0;
         this.accomCounter = 0;
-        messages = new ArrayList<>();
+    }
+
+    public void register(String username,String password, UserDatabase userDB, Admin admin) {
+        if (admin.addUser(username, password, userDB)) {
+            System.out.println("Successful user registration");
+            return;
+        } else if (admin.isLoggedIn()) {
+            System.out.println("This username is already taken!");
+            return;
+        }
+        System.out.println("This action could not be performed!");
+    }
+
+    public boolean containsAccom(int id, AccomDatabase accomDB) {
+        Accommodation accom = accomDB.searchAccom(id, this.getUsername());
+        if (accom == null) {
+            System.out.println("Accommodation could not be found!");
+            return false;
+        }
+        return true;
     }
 
     public void setTotalReservations(int totalReservations) {
@@ -43,15 +61,16 @@ public class Provider extends User {
 
 
 
-    public void addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, AccomDatabase accomDB)
+    public void addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, AccomDatabase accomDB, UserDatabase userDB)
     {
-        Accommodation accom = new Accommodation(photos, price, squareMetres, parkingSpace, wifi);
-        accom.setProvider(this);
-        accom.setId(++accomCounter);
-        accomDB.add(accom);
-        /*accomDB.displayAccom();
-        System.out.println();*/
-
+        if (this.isLoggedIn()) {
+            Accommodation accom = new Accommodation(photos, price, squareMetres, parkingSpace, wifi);
+            accom.setProvider(this);
+            accom.setId(++accomCounter);
+            accomDB.add(accom);
+            return;
+        }
+        System.out.println("User is not logged in!");
     }
 
     public void editAccom(int id, boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, AccomDatabase accomDB)
@@ -77,16 +96,14 @@ public class Provider extends User {
 
     public Accommodation searchAccom(int id, AccomDatabase accomDB) {
         if (accomDB != null) {
-            return accomDB.searchAccom(id, this.getUsername());
+            Accommodation accom = accomDB.searchAccom(id, this.getUsername());
+            if (accom != null) {
+                return accom;
+            }
+            System.out.println("Accommodation could not be found!");
         }
         return null;
     }
-
-    public ArrayList<Accommodation> searchAccomm()  //with filters
-    {
-        return  null;
-    }
-
 
     public void displayAccom(AccomDatabase accomDB)
     {
@@ -96,10 +113,4 @@ public class Provider extends User {
             }
         }
     }
-
-    public void addMessage(String s)
-    {
-
-    }
-
 }

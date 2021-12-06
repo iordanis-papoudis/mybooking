@@ -11,7 +11,7 @@ public class AccomDatabase {
         accomDB.add(accom);
     }
 
-    public void displayAccom() {
+    public void displayAccoms() {
         for (Accommodation accom : accomDB) {
             accom.displayAccom();
         }

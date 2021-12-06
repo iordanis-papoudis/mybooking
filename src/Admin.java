@@ -1,48 +1,59 @@
-import java.util.ArrayList;
-
 public class Admin extends User{
 
 
 
-    public Admin(String username,String password)
+    public Admin(String username,String password, UserDatabase userDB)
     {
         super(username, password);
+        userDB.add(this);
     }
 
-/*  public ArrayList<Accommodation> searchAccom()
-    {
 
-    }
-    public void displayAccom()
+    public void displayAccom(AccomDatabase accomDB)
     {
-
+        accomDB.displayAccoms();
     }
 
-    public User searchUser(String username)
-    {
-
+    public void displayAccom(Accommodation accom) {
+        accom.displayAccom();
     }
 
-    public void displayUsers()
-    {
-
+    public User searchUser(String username, UserDatabase userDB) {
+        return userDB.searchUser(username);
     }
 
-    public boolean addUser(String username,String password)
+    public void displayUsers(UserDatabase userDB)
     {
-
+        if (this.isLoggedIn()) {
+            userDB.displayUsers();
+        }
     }
 
-    public void sendMessage(String username)
+    public boolean addUser(String username,String password, UserDatabase userDB)
     {
-        *//*user a=new User()
-        a=searchUser(username)
-        a.addmessage("
-         *//*
-    }*/
+        if (isLoggedIn()) {
+            if (searchUser(username, userDB) == null) {
+                userDB.add(new User(username, password));
+                return true;
+            }
+        }
+        return false;
+    }
 
-
-
+    public void sendMessage(String username, String message, UserDatabase userDB)
+    {
+        if (isLoggedIn()) {
+            //User user = userDB.searchUser(username);
+            if (userDB.searchUser(username) != null) {
+                userDB.searchUser(username).addMessage(message);
+                System.out.println("Message sent successfully!");
+                return;
+            }
+            System.out.println("There is no such user!");
+            return;
+        }
+        System.out.println("This action is restricted only for admins!");
+    }
 
 }
 

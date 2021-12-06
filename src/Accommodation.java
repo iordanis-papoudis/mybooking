@@ -96,6 +96,9 @@ public class Accommodation {
 
     public void displayAccom()
     {
+        if (this.getProvider() == null) {
+            return;
+        }
         System.out.println("Accommodation " + getId() +" by "+ getProvider().getUsername() + " :");
         System.out.println();
 

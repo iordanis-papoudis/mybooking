@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 /**
 * The User class represents all three types of people that are affiliated with the site: Clients,Accommodation Providers
  * and Site Administrators.
@@ -9,12 +11,16 @@ public class User {
 
     private final String username;
     private final String password;
+    private boolean login;
+    private ArrayList<String> messages;
 
 
-    public User(String username ,String password)
+    public User(String username, String password)
     {
            this.username=username;
            this.password=password;
+           this.login = false;
+           messages = new ArrayList<>();
     }
 
     public String getUsername()
@@ -31,9 +37,74 @@ public class User {
         return null;
     }
 
+    public ArrayList<Accommodation> searchAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, String area, AccomDatabase accomDB)
+    {
+        ArrayList<Accommodation> accomList= accomDB.searchAccomClient(photos,parkingSpace,wifi);
+        if(squareMetres>0)
+        {
+            searchWithSquareMetres(squareMetres,accomList);
+        }
+        if(price>0) {
+            searchWithPrice(price,accomList);
+        }
+        if(!area.isBlank())
+        {
+            searchWithArea(area,accomList);
+        }
+        return accomList;
+    }
 
+    private void searchWithArea(String area, ArrayList<Accommodation> accomList)
+    {
+        for (Accommodation accom: accomList)
+        {
+            if(accom.getProvider().getLocation().equals(area))
+            {
+                accomList.remove(accom);
+            }
+        }
+    }
 
+    private void searchWithSquareMetres(double squareMetres, ArrayList<Accommodation> accomList)
+    {
+        for (Accommodation accom: accomList)
+        {
+            if(accom.getSquareMetres()<=squareMetres+10 && accom.getSquareMetres()>=squareMetres-10)
+            {
+                accomList.remove(accom);
+            }
+        }
+    }
 
+    private void searchWithPrice(double price, ArrayList<Accommodation> accomList)
+    {
+        for (Accommodation accom: accomList)
+        {
+            if(accom.getPrice()>price)
+            {
+                accomList.remove(accom);
+            }
+        }
+    }
 
+    public void addMessage(String s)
+    {
+        messages.add(s);
+    }
+
+    public boolean isLoggedIn() {
+        return login;
+    }
+
+    public void userLogin(String username, String password, UserDatabase userDB) {
+        login = userDB.login(username, password);
+    }
+
+    public void displayMessages() {
+        System.out.println("These are your incoming messages:");
+        for (String s : messages) {
+            System.out.println(s);
+        }
+    }
 
 }
