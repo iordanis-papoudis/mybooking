@@ -21,7 +21,7 @@ public class Provider extends User {
     }
 
     public void register(String username,String password, UserDatabase userDB, Admin admin) {
-        if (admin.addUser(username, password, userDB)) {
+        if (admin.addProvider(this, userDB)) {
             System.out.println("Successful user registration");
             return;
         } else if (admin.isLoggedIn()) {

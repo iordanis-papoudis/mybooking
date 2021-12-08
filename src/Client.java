@@ -32,7 +32,7 @@ public class Client extends User{
     }
 
     public void register(String username,String password, UserDatabase userDB, Admin admin) {
-        if (admin.addUser(username, password, userDB)) {
+        if (admin.addClient(this, userDB)) {
             System.out.println("Successful user registration");
             return;
         } else if (admin.isLoggedIn()) {
@@ -68,7 +68,7 @@ public class Client extends User{
 
     public boolean checkDeadline(Accommodation accom, LocalDate date1)
     {
-        if(!accom.getDeadline().isBefore(date1)) {
+        if(!accom.getDeadline().isBefore(date1)) {   //used to be accom.getDeadline.isAfter(date1) so it wouldn't work for the same date
             return true;
         }
         accom.setAvailability(true);

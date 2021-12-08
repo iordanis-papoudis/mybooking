@@ -12,7 +12,7 @@ public class BookingApp {
         UserDatabase userDB = new UserDatabase();
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         LocalDate now = LocalDate.now();
-        System.out.println(dtf.format(now));
+        //System.out.println(dtf.format(now));
 
 
         Admin admin = new Admin("admin", "1234", userDB);
@@ -29,7 +29,7 @@ public class BookingApp {
         }
         */
         //Provider user=(Provider) admin.searchUser("tsoumakas",userDB);
-        admin.sendMessageProvider(provider, "asd");
+
 
         //System.out.println(provider.getMessages());
         provider.displayMessages();    //does not work properly
@@ -39,10 +39,18 @@ public class BookingApp {
         Client client = new Client("mak", "gh67", "Tsimiski");
         client.register(client.getUsername(), client.getPassword(), userDB, admin);
         client.userLogin(client.getUsername(), client.getPassword(), userDB);
-        admin.sendMessageClient(client,"asd");
+
+        admin.sendMessage(provider.getUsername(), "asd",userDB);
+        provider.displayMessages();
+        admin.sendMessage(client.getUsername(), "asf",userDB);
+
+
+        admin.sendMessage(admin.searchUser(client.getUsername(), userDB).getUsername(),"asd",userDB);
+        client.displayMessages();
+       // admin.sendMessageClient(client,"asd");
         //client.displayMessages();
-        ArrayList<Accommodation> list = client.searchAccom(false, 100.0, 13.0, false, false, "Thessaloniki", accomDB);
-       for (Accommodation accom : list) {
+        /*ArrayList<Accommodation> list = client.searchAccom(false, 100.0, 13.0, false, false, "Thessaloniki", accomDB);
+        for (Accommodation accom : list) {
            client.reserve(accom,10,now);
         }
        //client.displayReservations();

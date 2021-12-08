@@ -96,18 +96,16 @@ public class User {
 
     public void addMessage(String s)
     {
-        //System.out.println(messages);
         messages.add(s);
-       // System.out.println(messages);
     }
 
     public void displayMessages() {
 
         System.out.println("These are your incoming messages:");
-
         for (String s : messages) {
             System.out.println(s);
         }
+
     }
 
 
