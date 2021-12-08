@@ -1,3 +1,7 @@
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
+
 
 public class Accommodation {
     private boolean photos;
@@ -6,11 +10,14 @@ public class Accommodation {
     private boolean availability;
     private boolean parkingSpace;
     private boolean wifi;
+    private int maxDays;
+    private LocalDate deadline;
     private String currentClient;
     private Provider provider;
     private int id;
 
-    public Accommodation(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi) {
+
+    public Accommodation(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,int maxDays) {
         this.photos = photos;
         this.price = price;
         this.squareMetres = squareMetres;
@@ -20,6 +27,20 @@ public class Accommodation {
         this.currentClient = null;
         this.provider = null;
         this.id = 0;
+        this.maxDays=maxDays;
+        this.deadline=null;
+    }
+
+    public void setDeadline(LocalDate deadline) {
+        this.deadline = deadline;
+    }
+
+    public int getMaxDays() {
+        return maxDays;
+    }
+
+    public LocalDate getDeadline() {
+        return deadline;
     }
 
     public boolean hasPhotos() {
@@ -106,6 +127,8 @@ public class Accommodation {
 
         System.out.println("Square Metres: " + getSquareMetres());
 
+
+
         if(hasPhotos())
             System.out.println("Photos: Available");
         else
@@ -127,7 +150,11 @@ public class Accommodation {
         {
             System.out.println("Availability: Reserved");
             System.out.println("Current Client: " + getCurrentClient());
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            System.out.println("Reservation Deadline: " + dtf.format(deadline));
         }
+
+        System.out.println("Max Days of Reservation: " + maxDays);
         System.out.println();
 
     }

@@ -8,13 +8,16 @@ public class Provider extends User {
     private int totalCancels;
     private int accomCounter;
 
+
     public Provider(String username, String password, String area)
     {
         super(username,password);
+        setAuthorization("Provider");
         this.area = area;
         this.totalReservations = 0;
         this.totalCancels = 0;
         this.accomCounter = 0;
+
     }
 
     public void register(String username,String password, UserDatabase userDB, Admin admin) {
@@ -61,10 +64,10 @@ public class Provider extends User {
 
 
 
-    public void addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, AccomDatabase accomDB, UserDatabase userDB)
+    public void addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,int maxDays, AccomDatabase accomDB)
     {
         if (this.isLoggedIn()) {
-            Accommodation accom = new Accommodation(photos, price, squareMetres, parkingSpace, wifi);
+            Accommodation accom = new Accommodation(photos, price, squareMetres, parkingSpace, wifi,maxDays);
             accom.setProvider(this);
             accom.setId(++accomCounter);
             accomDB.add(accom);
@@ -105,6 +108,7 @@ public class Provider extends User {
         return null;
     }
 
+
     public void displayAccom(AccomDatabase accomDB)
     {
         if (accomDB != null) {
@@ -113,4 +117,6 @@ public class Provider extends User {
             }
         }
     }
+
+
 }

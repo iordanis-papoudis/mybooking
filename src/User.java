@@ -12,6 +12,7 @@ public class User {
     private final String username;
     private final String password;
     private boolean login;
+    private  String authorization;
     private ArrayList<String> messages;
 
 
@@ -20,7 +21,17 @@ public class User {
            this.username=username;
            this.password=password;
            this.login = false;
-           messages = new ArrayList<>();
+           this.authorization=null;
+           messages=new ArrayList<>();
+           //messages.add("hello");
+
+    }
+
+    public void setAuthorization(String authorization) {
+        this.authorization=authorization;
+    }
+    public String getAuthorization() {
+        return authorization;
     }
 
     public String getUsername()
@@ -35,6 +46,10 @@ public class User {
     public String getLocation()
     {
         return null;
+    }
+    public ArrayList<String> getMessages()
+    {
+        return messages;
     }
 
     public ArrayList<Accommodation> searchAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, String area, AccomDatabase accomDB)
@@ -56,41 +71,20 @@ public class User {
 
     private void searchWithArea(String area, ArrayList<Accommodation> accomList)
     {
-        for (Accommodation accom: accomList)
-        {
-            if(accom.getProvider().getLocation().equals(area))
-            {
-                accomList.remove(accom);
-            }
-        }
+        accomList.removeIf(accom -> !accom.getProvider().getLocation().equals(area));
     }
 
     private void searchWithSquareMetres(double squareMetres, ArrayList<Accommodation> accomList)
     {
-        for (Accommodation accom: accomList)
-        {
-            if(accom.getSquareMetres()<=squareMetres+10 && accom.getSquareMetres()>=squareMetres-10)
-            {
-                accomList.remove(accom);
-            }
-        }
+        accomList.removeIf(accom -> accom.getSquareMetres() > squareMetres + 10 || accom.getSquareMetres() < squareMetres - 10);
     }
 
     private void searchWithPrice(double price, ArrayList<Accommodation> accomList)
     {
-        for (Accommodation accom: accomList)
-        {
-            if(accom.getPrice()>price)
-            {
-                accomList.remove(accom);
-            }
-        }
+        accomList.removeIf(accom -> accom.getPrice() > price);
     }
 
-    public void addMessage(String s)
-    {
-        messages.add(s);
-    }
+
 
     public boolean isLoggedIn() {
         return login;
@@ -100,11 +94,21 @@ public class User {
         login = userDB.login(username, password);
     }
 
+    public void addMessage(String s)
+    {
+        //System.out.println(messages);
+        messages.add(s);
+       // System.out.println(messages);
+    }
+
     public void displayMessages() {
+
         System.out.println("These are your incoming messages:");
+
         for (String s : messages) {
             System.out.println(s);
         }
     }
+
 
 }

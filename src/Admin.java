@@ -5,6 +5,7 @@ public class Admin extends User{
     public Admin(String username,String password, UserDatabase userDB)
     {
         super(username, password);
+        setAuthorization("Admin");
         userDB.add(this);
     }
 
@@ -40,12 +41,14 @@ public class Admin extends User{
         return false;
     }
 
-    public void sendMessage(String username, String message, UserDatabase userDB)
+   /* public void sendMessage(String username, String message, UserDatabase userDB)
     {
         if (isLoggedIn()) {
-            //User user = userDB.searchUser(username);
-            if (userDB.searchUser(username) != null) {
-                userDB.searchUser(username).addMessage(message);
+            User user = userDB.searchUser(username);
+            if (user != null) {
+                //user.messages.add(message);
+                //System.out.println(messages);
+                user.addMessage(message);
                 System.out.println("Message sent successfully!");
                 return;
             }
@@ -53,7 +56,33 @@ public class Admin extends User{
             return;
         }
         System.out.println("This action is restricted only for admins!");
+    }*/
+
+    public void sendMessageProvider(Provider provider,String message)
+    {
+        if(isLoggedIn()) {
+            if (provider == null) {
+                System.out.println("This provider is not registered");
+                return;
+            }
+            provider.addMessage(message);
+        }
+
     }
+
+    public void sendMessageClient(Client client,String message)
+    {
+        if(isLoggedIn()) {
+            if (client == null) {
+                System.out.println("This client is not registered");
+                return;
+            }
+            client.addMessage(message);
+        }
+
+    }
+
+
 
 }
 
