@@ -35,6 +35,10 @@ public class Accommodation {
         this.deadline = deadline;
     }
 
+    public void setMaxDays(int maxDays) {
+        this.maxDays = maxDays;
+    }
+
     public int getMaxDays() {
         return maxDays;
     }

@@ -52,7 +52,7 @@ public class User {
         return messages;
     }
 
-    public ArrayList<Accommodation> searchAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, String area, AccomDatabase accomDB)
+    public ArrayList<Accommodation> searchAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, String area,int maxDays, AccomDatabase accomDB)
     {
         ArrayList<Accommodation> accomList= accomDB.searchAccomClient(photos,parkingSpace,wifi);
         if(squareMetres>0)
@@ -65,6 +65,10 @@ public class User {
         if(!area.isBlank())
         {
             searchWithArea(area,accomList);
+        }
+        if(maxDays>0)
+        {
+            searchWithMaxDays(maxDays,accomList);
         }
         return accomList;
     }
@@ -82,6 +86,11 @@ public class User {
     private void searchWithPrice(double price, ArrayList<Accommodation> accomList)
     {
         accomList.removeIf(accom -> accom.getPrice() > price);
+    }
+
+    private void searchWithMaxDays(int maxDays,ArrayList<Accommodation> accomList)
+    {
+        accomList.removeIf(accom->accom.getMaxDays()<maxDays);
     }
 
 

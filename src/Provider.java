@@ -76,15 +76,16 @@ public class Provider extends User {
         System.out.println("User is not logged in!");
     }
 
-    public void editAccom(int id, boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, AccomDatabase accomDB)
+    public void editAccom(int id, boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,int maxDays, AccomDatabase accomDB)
     {
-            Accommodation accom = accomDB.searchAccom(id, this.getUsername());
+        Accommodation accom = accomDB.searchAccom(id, this.getUsername());
         if (accom != null) {
             accom.setPhotos(photos);
             accom.setPrice(price);
             accom.setSquareMetres(squareMetres);
             accom.setParkingSpace(parkingSpace);
             accom.setWifi(wifi);
+            accom.setMaxDays(maxDays);
         }
     }
 

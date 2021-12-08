@@ -30,7 +30,7 @@ public class Admin extends User{
         }
     }
 
-  /*  public boolean addUser(String username,String password,UserDatabase userDB)
+    public boolean addUser(String username,String password,UserDatabase userDB)
     {
         if (isLoggedIn()) {
             if (searchUser(username, userDB) == null) {
@@ -40,7 +40,7 @@ public class Admin extends User{
         }
         return false;
 
-    }*/
+    }
 
 
     public boolean addProvider(Provider provider, UserDatabase userDB)
@@ -85,31 +85,6 @@ public class Admin extends User{
         System.out.println("This action is restricted only for admins!");
     }
 
-  /*  public void sendMessageProvider(Provider provider,String message)
-    {
-        if(isLoggedIn()) {
-            if (provider == null) {
-                System.out.println("This provider is not registered");
-                return;
-            }
-            provider.addMessage(message);
-        }
-
-    }
-
-    public void sendMessageClient(Client client,String message)
-    {
-        if(isLoggedIn()) {
-            if (client == null) {
-                System.out.println("This client is not registered");
-                return;
-            }
-            client.addMessage(message);
-        }
-
-    }
-
-*/
 
 }
 

@@ -33,40 +33,40 @@ public class BookingApp {
 
         //System.out.println(provider.getMessages());
         provider.displayMessages();    //does not work properly
-        provider.editAccom(1, false, 100, 11, false, false, accomDB);
+        provider.editAccom(1, false, 100, 11, false, false,23, accomDB);
         //provider.deleteAccom(1, accomDB);
         //provider.displayAccom(accomDB);
         Client client = new Client("mak", "gh67", "Tsimiski");
         client.register(client.getUsername(), client.getPassword(), userDB, admin);
         client.userLogin(client.getUsername(), client.getPassword(), userDB);
 
-        admin.sendMessage(provider.getUsername(), "asd",userDB);
-        provider.displayMessages();
-        admin.sendMessage(client.getUsername(), "asf",userDB);
+        //admin.sendMessage(provider.getUsername(), "asd",userDB);
+        //provider.displayMessages();
+        //admin.sendMessage(client.getUsername(), "asf",userDB);
 
 
-        admin.sendMessage(admin.searchUser(client.getUsername(), userDB).getUsername(),"asd",userDB);
-        client.displayMessages();
+      //  admin.sendMessage(admin.searchUser(client.getUsername(), userDB).getUsername(),"asd",userDB);
+        //client.displayMessages();
 
         //admin.sendMessage(admin.getUsername(), "ghf",userDB);
        // admin.sendMessageClient(client,"asd");
         //client.displayMessages();
-        /*ArrayList<Accommodation> list = client.searchAccom(false, 100.0, 13.0, false, false, "Thessaloniki", accomDB);
+        ArrayList<Accommodation> list = client.searchAccom(false, 100.0, 13.0, false, false, "Thessaloniki",23, accomDB);
         for (Accommodation accom : list) {
            client.reserve(accom,10,now);
         }
        //client.displayReservations();
         System.out.println(client.checkDeadline(list.get(0), now));
-        System.out.println(client.checkDeadline(list.get(0),now.plusDays(14)));
+        System.out.println(client.checkDeadline(list.get(0),now.plusDays(10)));
 
-     /*  if(client.containsAccom(provider.getUsername(),1, client.getReservations()))
+      if(client.containsAccom(provider.getUsername(),1, client.getReservations()))
        {
            client.cancel(client.getReservation(provider.getUsername(), 1));
        }
        if(client.containsAccom(provider.getUsername(),2, client.getCancels()))
        client.getCancel(provider.getUsername(),2).displayAccom();
 
-       client.displayCancels();*/
+       client.displayCancels();
 /*
         Provider provider2 = new Provider("anonymous", "12454u", "Thessaloniki");
         provider2.register(provider2.getUsername(), provider2.getPassword(), userDB, admin);
