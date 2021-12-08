@@ -47,6 +47,8 @@ public class BookingApp {
 
         admin.sendMessage(admin.searchUser(client.getUsername(), userDB).getUsername(),"asd",userDB);
         client.displayMessages();
+
+        //admin.sendMessage(admin.getUsername(), "ghf",userDB);
        // admin.sendMessageClient(client,"asd");
         //client.displayMessages();
         /*ArrayList<Accommodation> list = client.searchAccom(false, 100.0, 13.0, false, false, "Thessaloniki", accomDB);

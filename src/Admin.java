@@ -70,6 +70,11 @@ public class Admin extends User{
         if (isLoggedIn()) {
             User user = userDB.searchUser(username);
             if (user != null) {
+                if(user instanceof Admin)
+                {
+                    System.out.println("Cannot send message to this user");
+                    return;
+                }
                 user.addMessage(message);
                 System.out.println("Message sent successfully!");
                 return;
