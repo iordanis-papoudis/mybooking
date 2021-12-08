@@ -68,7 +68,7 @@ public class Client extends User{
 
     public boolean checkDeadline(Accommodation accom, LocalDate date1)
     {
-        if(accom.getDeadline().isAfter(date1)) {
+        if(!accom.getDeadline().isBefore(date1)) {
             return true;
         }
         accom.setAvailability(true);
