@@ -34,12 +34,15 @@ public class Client extends User{
     public void register(String username,String password, UserDatabase userDB, Admin admin) {
         if (admin.addClient(this, userDB)) {
             System.out.println("Successful user registration");
+            System.out.println();
             return;
         } else if (admin.isLoggedIn()) {
             System.out.println("This username is already taken!");
+            System.out.println();
             return;
         }
         System.out.println("This action could not be performed!");
+        System.out.println();
     }
 
     public boolean reserve(Accommodation accom, int days, LocalDate date1)
@@ -54,32 +57,41 @@ public class Client extends User{
                     accom.setDeadline(date2);
                     reservations.add(accom);
                     accom.getProvider().setTotalReservations(accom.getProvider().getTotalReservations() + 1);
+                    System.out.println("You have reserved this accommodation successfully!");
+                    System.out.println();
                     return true;
                 }
                 System.out.println("Cannot reserve this accommodation for so long!");
+                System.out.println();
                 return false;
             }
             System.out.println("The accommodation is not currently available!");
+            System.out.println();
             return false;
         }
         System.out.println("User is not logged in!");
+        System.out.println();
         return false;
     }
 
     public boolean checkDeadline(Accommodation accom, LocalDate date1)
     {
-        if(!accom.getDeadline().isBefore(date1)) {   //used to be accom.getDeadline.isAfter(date1) so it wouldn't work for the same date
+        if(!accom.getDeadline().isBefore(date1)) {
+            System.out.println("This accommodation is still in your reservation list!");
+            System.out.println();
             return true;
         }
         accom.setAvailability(true);
         accom.setCurrentClient(null);
         accom.setDeadline(null);
         reservations.remove(accom);
+        System.out.println("The deadline for this reservation has been reached!");
+        System.out.println();
         return false;
     }
 
 
-    public boolean cancel (Accommodation accom) // client forcibly cancels reservations without taking into account time elapsed
+    public boolean cancel (Accommodation accom)
     {
         if(accom.getCurrentClient().equals(this.getUsername()))
         {
@@ -89,8 +101,12 @@ public class Client extends User{
             cancels.add(accom);
             accom.getProvider().setTotalCancels(accom.getProvider().getTotalCancels()+1);
             reservations.remove(accom);
+            System.out.println("This reservation has been canceled successfully!");
+            System.out.println();
             return true;
         }
+        System.out.println("You have not reserved this accommodation!");
+        System.out.println();
         return false;
 
     }
@@ -116,6 +132,7 @@ public class Client extends User{
             }
         }
         System.out.println("This accommodation has not been reserved");
+        System.out.println();
         return null;
     }
     public Accommodation getCancel(String provider,int id)
@@ -127,6 +144,7 @@ public class Client extends User{
             }
         }
         System.out.println("This accommodation has not been reserved");
+        System.out.println();
         return null;
     }
 

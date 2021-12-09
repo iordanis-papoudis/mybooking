@@ -17,6 +17,13 @@ public class AccomDatabase {
         }
     }
 
+    public void displayReservedAccoms() {
+        for (Accommodation accom : accomDB) {
+            if (!accom.isAvailable())
+            accom.displayAccom();
+        }
+    }
+
     public Accommodation searchAccom(int id, String username) {
         for (Accommodation accom : accomDB) {
             if ((accom.getId() == id) && accom.getProvider().getUsername().equals(username)) {

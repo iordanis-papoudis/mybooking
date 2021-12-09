@@ -23,8 +23,6 @@ public class User {
            this.login = false;
            this.authorization=null;
            messages=new ArrayList<>();
-           //messages.add("hello");
-
     }
 
     public void setAuthorization(String authorization) {
@@ -52,9 +50,12 @@ public class User {
         return messages;
     }
 
-    public ArrayList<Accommodation> searchAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, String area,int maxDays, AccomDatabase accomDB)
+    public ArrayList<Accommodation> searchAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, String area, int maxDays, Accommodation.AccomType description, AccomDatabase accomDB)
     {
         ArrayList<Accommodation> accomList= accomDB.searchAccomClient(photos,parkingSpace,wifi);
+        if(description != null) {
+            searchWithAccomType(description, accomList);
+        }
         if(squareMetres>0)
         {
             searchWithSquareMetres(squareMetres,accomList);
@@ -93,7 +94,9 @@ public class User {
         accomList.removeIf(accom->accom.getMaxDays()<maxDays);
     }
 
-
+    private void searchWithAccomType(Accommodation.AccomType description, ArrayList<Accommodation> accomList) {
+        accomList.removeIf(accom->accom.getDescription().compareTo(description) != 0);
+    }
 
     public boolean isLoggedIn() {
         return login;
@@ -110,11 +113,12 @@ public class User {
 
     public void displayMessages() {
 
-        System.out.println("These are your incoming messages:");
+        System.out.println("These are the incoming messages of " + this.getUsername() + ":");
+        System.out.println();
         for (String s : messages) {
             System.out.println(s);
         }
-
+        System.out.println();
     }
 
 

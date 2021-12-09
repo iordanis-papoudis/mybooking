@@ -30,19 +30,6 @@ public class Admin extends User{
         }
     }
 
-    public boolean addUser(String username,String password,UserDatabase userDB)
-    {
-        if (isLoggedIn()) {
-            if (searchUser(username, userDB) == null) {
-                userDB.add(new User(username,password));
-                return true;
-            }
-        }
-        return false;
-
-    }
-
-
     public boolean addProvider(Provider provider, UserDatabase userDB)
     {
         if (isLoggedIn()) {
@@ -73,18 +60,25 @@ public class Admin extends User{
                 if(user instanceof Admin)
                 {
                     System.out.println("Cannot send message to this user");
+                    System.out.println();
                     return;
                 }
                 user.addMessage(message);
                 System.out.println("Message sent successfully!");
+                System.out.println();
                 return;
             }
             System.out.println("There is no such user!");
+            System.out.println();
             return;
         }
         System.out.println("This action is restricted only for admins!");
+        System.out.println();
     }
 
+    public void displayReservedAccommodations(AccomDatabase accomDB) {         //test it!!!
+        accomDB.displayReservedAccoms();
+    }
 
 }
 

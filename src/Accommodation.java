@@ -15,9 +15,13 @@ public class Accommodation {
     private String currentClient;
     private Provider provider;
     private int id;
+    AccomType description;
 
+    public enum AccomType {
+        HOTEL_ROOM, APARTMENT, MAISONETTE
+    }
 
-    public Accommodation(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,int maxDays) {
+    public Accommodation(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,int maxDays, AccomType description) {
         this.photos = photos;
         this.price = price;
         this.squareMetres = squareMetres;
@@ -29,6 +33,11 @@ public class Accommodation {
         this.id = 0;
         this.maxDays=maxDays;
         this.deadline=null;
+        this.description = description;
+    }
+
+    public AccomType getDescription() {
+        return description;
     }
 
     public void setDeadline(LocalDate deadline) {
@@ -124,7 +133,7 @@ public class Accommodation {
         if (this.getProvider() == null) {
             return;
         }
-        System.out.println("Accommodation " + getId() +" by "+ getProvider().getUsername() + " :");
+        System.out.println("Accommodation " + getId() + " of type " + description.toString().replace('_', '-') + " by "+ getProvider().getUsername() + " :");
         System.out.println();
 
         System.out.println("Price: " + getPrice());

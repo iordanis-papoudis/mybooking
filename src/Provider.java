@@ -23,18 +23,22 @@ public class Provider extends User {
     public void register(String username,String password, UserDatabase userDB, Admin admin) {
         if (admin.addProvider(this, userDB)) {
             System.out.println("Successful user registration");
+            System.out.println();
             return;
         } else if (admin.isLoggedIn()) {
             System.out.println("This username is already taken!");
+            System.out.println();
             return;
         }
         System.out.println("This action could not be performed!");
+        System.out.println();
     }
 
     public boolean containsAccom(int id, AccomDatabase accomDB) {
         Accommodation accom = accomDB.searchAccom(id, this.getUsername());
         if (accom == null) {
             System.out.println("Accommodation could not be found!");
+            System.out.println();
             return false;
         }
         return true;
@@ -64,16 +68,22 @@ public class Provider extends User {
 
 
 
-    public void addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,int maxDays, AccomDatabase accomDB)
+    public void addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, int maxDays, Accommodation.AccomType description, AccomDatabase accomDB)
     {
         if (this.isLoggedIn()) {
-            Accommodation accom = new Accommodation(photos, price, squareMetres, parkingSpace, wifi,maxDays);
+            if(description == null) {
+                System.out.println("You need to specify the type of this accommodation!");
+                System.out.println();
+                return;
+            }
+            Accommodation accom = new Accommodation(photos, price, squareMetres, parkingSpace, wifi,maxDays, description);
             accom.setProvider(this);
             accom.setId(++accomCounter);
             accomDB.add(accom);
             return;
         }
         System.out.println("User is not logged in!");
+        System.out.println();
     }
 
     public void editAccom(int id, boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,int maxDays, AccomDatabase accomDB)
@@ -105,6 +115,7 @@ public class Provider extends User {
                 return accom;
             }
             System.out.println("Accommodation could not be found!");
+            System.out.println();
         }
         return null;
     }
