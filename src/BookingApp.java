@@ -1,12 +1,11 @@
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
  * In this class the users and the accommodations are initialised and some functions are called to test if the project works as expected.
- * @author: G. Bohoris
- * @author: I. Papoudis
+ * @author G. Bohoris
+ * @author I. Papoudis
  */
 public class BookingApp {
 
@@ -22,7 +21,7 @@ public class BookingApp {
         admin.userLogin(admin.getUsername(), admin.getPassword(), userDB);
 
         Provider provider1 = new Provider("BOOKER", "123", "Thessaloniki");
-        provider1.register(provider1.getUsername(), provider1.getPassword(), userDB, admin);
+        provider1.register(userDB, admin);
         provider1.userLogin(provider1.getUsername(), provider1.getPassword(), userDB);
         provider1.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
         provider1.addAccom(true, 1000.0, 100.0, true, true,30, Accommodation.AccomType.MAISONETTE, accomDB);
@@ -32,7 +31,7 @@ public class BookingApp {
         provider1.displayAccom(accomDB);
 
         Client client = new Client("mak", "gh67", "Tsimiski");
-        client.register(client.getUsername(), client.getPassword(), userDB, admin);
+        client.register(userDB, admin);
         client.userLogin(client.getUsername(), client.getPassword(), userDB);
 
         admin.sendMessage(provider1.getUsername(), "Hello",userDB);
@@ -44,7 +43,7 @@ public class BookingApp {
         client.displayMessages();
 
         Provider provider2 = new Provider("BookMe", "bdhbdnh", "Athens");
-        provider2.register(provider2.getUsername(), provider2.getPassword(), userDB, admin);
+        provider2.register(userDB, admin);
         provider2.userLogin(provider2.getUsername(), provider2.getPassword(), userDB);
         provider2.addAccom(false, 100.0, 10.0, false, true,45, Accommodation.AccomType.HOTEL_ROOM, accomDB);
         provider2.addAccom(false, 780.0, 89.0, true, false,7, Accommodation.AccomType.MAISONETTE, accomDB);

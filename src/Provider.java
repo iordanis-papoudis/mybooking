@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-
 public class Provider extends User {
 
 
@@ -20,7 +18,7 @@ public class Provider extends User {
 
     }
 
-    public void register(String username,String password, UserDatabase userDB, Admin admin) {
+    public void register(UserDatabase userDB, Admin admin) {
         if (admin.addProvider(this, userDB)) {
             System.out.println("Successful user registration");
             System.out.println();

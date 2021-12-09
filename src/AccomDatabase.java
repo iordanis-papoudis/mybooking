@@ -1,8 +1,8 @@
 import java.util.ArrayList;
 /**
  * This class represents the database where the information of every registered Accommodation is stored ({@link Accommodation}).
- *  @author: G. Bohoris
- *  @author: I. Papoudis
+ *  @author G. Bohoris
+ *  @author I. Papoudis
 */
 public class AccomDatabase {
 

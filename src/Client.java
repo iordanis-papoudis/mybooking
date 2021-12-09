@@ -1,11 +1,21 @@
 import java.util.ArrayList;
 import java.time.LocalDate;
 
+/**
+ * This class represents a client who is trying to reserve various kinds of Accommodations through the platform.
+ * A client must have entered a username (which must be unique),a password and an address of residence as information
+ * so that they can be later registered in the database. They also have the ability to view their own (current) reservations and
+ * cancels.
+ * @author G. Bohoris
+ * @author I. Papoudis
+ */
+
 public class Client extends User{
 
     private String address;
-    private ArrayList<Accommodation> reservations;
-    private ArrayList<Accommodation> cancels;
+    private final ArrayList<Accommodation> reservations;
+    private final ArrayList<Accommodation> cancels;
+
 
     public Client(String username,String password, String address)
     {
@@ -25,13 +35,12 @@ public class Client extends User{
         return cancels;
     }
 
-
     public String getLocation()
     {
         return address;
     }
 
-    public void register(String username,String password, UserDatabase userDB, Admin admin) {
+    public void register(UserDatabase userDB, Admin admin) {
         if (admin.addClient(this, userDB)) {
             System.out.println("Successful user registration");
             System.out.println();
