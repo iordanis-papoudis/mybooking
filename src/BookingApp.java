@@ -1,6 +1,4 @@
-import java.time.LocalDate;
 import java.util.ArrayList;
-import java.time.format.DateTimeFormatter;
 
 /**
  * In this class the users and the accommodations are initialised and some functions are called to test if the project works as expected.
@@ -14,8 +12,6 @@ public class BookingApp {
     public static void main(String[] args) {
         AccomDatabase accomDB = new AccomDatabase();
         UserDatabase userDB = new UserDatabase();
-        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate now = LocalDate.now();
 
         Admin admin = new Admin("admin", "1234", userDB);
         admin.userLogin(admin.getUsername(), admin.getPassword(), userDB);
@@ -54,22 +50,22 @@ public class BookingApp {
            accom.displayAccom();
         }
 
-        if(client.reserve(list.get(0), 20, now)) {
-            client.checkDeadline(list.get(0), now);
+        if(client.reserve(list.get(0), 20)) {
+            client.checkDeadline(list.get(0));
             client.displayReservations();
             client.cancel(client.getReservations().get(0));
             client.displayReservations();
         }
-        client.reserve(client.getCancels().get(0), 30, now);
-        client.reserve(list.get(1), 5, now);
+        client.reserve(client.getCancellations().get(0), 30);
+        client.reserve(list.get(1), 5);
 
        if(client.containsAccom(provider2.getUsername(),3, client.getReservations()))
        {
            client.cancel(client.getReservation(provider2.getUsername(), 3));
        }
 
-       if(client.containsAccom(provider2.getUsername(),3, client.getCancels())) {
-           client.getCancel(provider2.getUsername(), 3).displayAccom();
+       if(client.containsAccom(provider2.getUsername(),3, client.getCancellations())) {
+           client.getCancellation(provider2.getUsername(), 3).displayAccom();
        }
        client.displayCancels();
 

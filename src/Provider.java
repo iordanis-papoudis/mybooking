@@ -1,11 +1,31 @@
+
+/**
+ * This class represents a provider who wants to lend out various kinds of accommodations they possess through the
+ * platform. A provider must have entered a username (which must be unique),a password and an area of operation (the
+ * area in which their accommodations are located) as information so that they can be later registered in the system.
+ * In every provider's profile there is automatically a number that displays their total reservations and a number that
+ * displays their total cancellations (both made by Clients) since they registered in the platform. There is also a
+ * counter that shows how many accommodations the provider has registered in the platform (included the deleted ones).
+ *
+ * @author G. Bohoris
+ * @author I. Papoudis
+ */
+
+
 public class Provider extends User {
 
 
-    private final String area;
+    private String area;
     private int totalReservations;
-    private int totalCancels;
+    private int totalCancellations;
     private int accomCounter;
 
+    /**
+     * Constructor
+     * @param username The provider's username.
+     * @param password The provider's password.
+     * @param area The provider's area of operation.
+     */
 
     public Provider(String username, String password, String area)
     {
@@ -13,10 +33,20 @@ public class Provider extends User {
         setAuthorization("Provider");
         this.area = area;
         this.totalReservations = 0;
-        this.totalCancels = 0;
+        this.totalCancellations = 0;
         this.accomCounter = 0;
 
     }
+
+
+
+    /**
+     * This method implements the register function for a Provider. Their information is checked by an admin (who must be
+     * logged in the system) who will determine whether to register them to the database or not. Each user must have a
+     * unique username to be registered.
+     * @param userDB The database where all valid Users are registered.
+     * @param admin An admin to check the user's registration form and register them to the database.
+     */
 
     public void register(UserDatabase userDB, Admin admin) {
         if (admin.addProvider(this, userDB)) {
@@ -32,6 +62,14 @@ public class Provider extends User {
         System.out.println();
     }
 
+    /**
+     * Method that checks whether the provider's accommodation with the specified identification number is
+     * registered in the database.
+     * @param id The identification number of the desired accommodation that belongs to this provider.
+     * @param accomDB The database where all the accommodations are registered.
+     * @return Whether the desired accommodation is registered in the database or not.
+     */
+
     public boolean containsAccom(int id, AccomDatabase accomDB) {
         Accommodation accom = accomDB.searchAccom(id, this.getUsername());
         if (accom == null) {
@@ -42,22 +80,52 @@ public class Provider extends User {
         return true;
     }
 
+
+
+    /**
+     * Setter for the total reservations that have been made on this provider's accommodations.
+     * @param totalReservations The total reservations.
+     */
+
     public void setTotalReservations(int totalReservations) {
         this.totalReservations = totalReservations;
     }
 
-    public void setTotalCancels(int totalCancels) {
-        this.totalCancels = totalCancels;
+
+
+    /**
+     * Setter for the total cancellations that have been made on this provider's accommodations.
+     * @param totalCancellations The total cancellations.
+     */
+    public void setTotalCancellations(int totalCancellations) {
+        this.totalCancellations = totalCancellations;
     }
 
+
+
+    /**
+     * Getter for the total reservations that have been made on this provider's accommodations.
+     * @return The total reservations.
+     */
     public int getTotalReservations() {
         return totalReservations;
     }
 
-    public int getTotalCancels() {
-        return totalCancels;
+
+
+    /**
+     * Getter for the total cancellations that have been made on this provider's accommodations.
+     * @return The total cancellations.
+     */
+
+    public int getTotalCancellations() {
+        return totalCancellations;
     }
 
+    /**
+     * Getter for the provider's location.
+     * @return The provider's area of operation.
+     */
 
     public String getLocation()
     {
@@ -65,6 +133,18 @@ public class Provider extends User {
     }
 
 
+    /**
+     * Method that registers an object of Accommodation to the database. (Note: The accommodation counter is used to
+     * generate every accommodation's id).
+     * @param photos Whether the specific accommodation has uploaded photos.
+     * @param price The price of the specific accommodation.
+     * @param squareMetres The total square metres of the specific accommodation.
+     * @param parkingSpace Whether the specific accommodation has available parking space.
+     * @param wifi Whether the specific accommodation has available wi-fi.
+     * @param maxDays The maximum amount of days this specific accommodation can be reserved for.
+     * @param description The type of this specific accommodation.
+     * @param accomDB The database where all accommodations are registered.
+     */
 
     public void addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, int maxDays, Accommodation.AccomType description, AccomDatabase accomDB)
     {
@@ -84,6 +164,20 @@ public class Provider extends User {
         System.out.println();
     }
 
+
+
+    /**
+     * A method that edits an object of accommodation that belongs to this provider.
+     * @param id The id of the desired accommodation.
+     * @param photos Whether the specific accommodation has uploaded photos.
+     * @param price The price of the specific accommodation.
+     * @param squareMetres The total square metres of the specific accommodation.
+     * @param parkingSpace  Whether the specific accommodation has available parking space.
+     * @param wifi Whether the specific accommodation has available wi-fi.
+     * @param maxDays The maximum amount of days this specific accommodation can be reserved for.
+     * @param accomDB The database where all accommodations are registered.
+     */
+
     public void editAccom(int id, boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,int maxDays, AccomDatabase accomDB)
     {
         Accommodation accom = accomDB.searchAccom(id, this.getUsername());
@@ -97,6 +191,13 @@ public class Provider extends User {
         }
     }
 
+    /**
+     * Method that deletes an object of accommodation that belongs to this provider.
+     * @param id The identification number of the desired accommodation.
+     * @param accomDB The database where all accommodations are registered.
+     * @return Whether the specified accommodation has been deleted successfully or not.
+     */
+
     public boolean deleteAccom(int id, AccomDatabase accomDB) {
         Accommodation accom = accomDB.searchAccom(id, this.getUsername());
         if (accom != null) {
@@ -106,18 +207,29 @@ public class Provider extends User {
         return false;
     }
 
+    /**
+     * Method that searches the database for an object of accommodation with the desired identification number (that
+     * belongs to this provider).
+     * @param id The identification number of the desired accommodation.
+     * @param accomDB The database where all accommodations are registered.
+     * @return The accommodation with the specified identification number {@code id}.
+     */
+
     public Accommodation searchAccom(int id, AccomDatabase accomDB) {
-        if (accomDB != null) {
-            Accommodation accom = accomDB.searchAccom(id, this.getUsername());
-            if (accom != null) {
-                return accom;
-            }
-            System.out.println("Accommodation could not be found!");
-            System.out.println();
+        Accommodation accom = accomDB.searchAccom(id, this.getUsername());
+        if (accom != null) {
+            return accom;
         }
+        System.out.println("Accommodation could not be found!");
+        System.out.println();
         return null;
     }
 
+
+    /**
+     * Method that displays all accommodations that belong to this provider.
+     * @param accomDB The database where all accommodations are registered.
+     */
 
     public void displayAccom(AccomDatabase accomDB)
     {

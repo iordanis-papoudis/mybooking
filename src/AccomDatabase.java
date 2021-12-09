@@ -1,6 +1,8 @@
 import java.util.ArrayList;
 /**
- * This class represents the database where the information of every registered Accommodation is stored ({@link Accommodation}).
+ * This class represents the database where the information of every registered Accommodation is stored
+ * ({@link Accommodation}).
+ *
  *  @author G. Bohoris
  *  @author I. Papoudis
 */
@@ -85,7 +87,8 @@ public class AccomDatabase {
 
     /**
      * Method that searches the database for all Accommodations that fulfill the specified conditions (photos,parking
-     * space, Wi-Fi) (mainly used by Clients or Admins).
+     * space, Wi-Fi) (mainly used by Clients or Admins). The accommodations it returns are all available (have not been
+     * reserved by anyone yet).
      * @param photos A boolean parameter that specifies whether the desired Accommodations must have uploaded photos or
      *              not.
      * @param parkingSpace A boolean parameter that specifies whether the desired Accommodations must have available
