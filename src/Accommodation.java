@@ -55,7 +55,7 @@ public class Accommodation {
 
     /**
      * A getter for the description of an accommodation.
-     * @return description the accommodation's type.
+     * @return description of the accommodation's type.
      */
     public AccomType getDescription() {
         return description;
@@ -158,32 +158,32 @@ public class Accommodation {
     }
 
     /**
-     * A getter for whether am accommodation has a parking space or not.
-     * @return whether am accommodation has a parking space or not.
+     * A getter for whether an accommodation has a parking space or not.
+     * @return whether an accommodation has a parking space or not.
      */
     public boolean hasParkingSpace() {
         return parkingSpace;
     }
 
     /**
-     * A setter for whether am accommodation has a parking space or not.
-     * @param parkingSpace whether am accommodation has a parking space or not.
+     * A setter for whether an accommodation has a parking space or not.
+     * @param parkingSpace whether an accommodation has a parking space or not.
      */
     public void setParkingSpace(boolean parkingSpace) {
         this.parkingSpace = parkingSpace;
     }
 
     /**
-     * A getter for whether am accommodation has Wi-Fi or not.
-     * @return whether am accommodation has Wi-Fi or not.
+     * A getter for whether an accommodation has Wi-Fi or not.
+     * @return whether an accommodation has Wi-Fi or not.
      */
     public boolean hasWifi() {
         return wifi;
     }
 
     /**
-     * A setter for whether am accommodation has Wi-Fi or not.
-     * @param wifi whether am accommodation has Wi-Fi or not.
+     * A setter for whether an accommodation has Wi-Fi or not.
+     * @param wifi whether an accommodation has Wi-Fi or not.
      */
     public void setWifi(boolean wifi) {
         this.wifi = wifi;

@@ -72,9 +72,9 @@ public class User {
     }
 
     /**
-     * This method returns a list of all of the user's incoming messages. This feature should work only for Providers
+     * This method returns a list of all of this user's incoming messages. This feature should work only for Providers
      * and Clients.
-     * @return all of the user's incoming messages.
+     * @return all of this user's incoming messages.
      */
     public ArrayList<String> getMessages()
     {
@@ -190,11 +190,11 @@ public class User {
 
     /**
      * This method implements the addition of a new message in a user's inbox.
-     * @param s the text that the message to be sent contains.
+     * @param message the text that the message to be sent contains.
      */
-    public void addMessage(String s)
+    public void addMessage(String message)
     {
-        messages.add(s);
+        messages.add(message);
     }
 
     /**
