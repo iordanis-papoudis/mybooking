@@ -2,8 +2,8 @@ import java.util.ArrayList;
 
 /**
  * This class represents the database where the information of every registered user is stored ({@link User}).
- * @author: G. Bohoris
- * @author: I. Papoudis
+ * @author G. Bohoris
+ * @author I. Papoudis
  */
 public class UserDatabase {
     ArrayList<User> userDB;

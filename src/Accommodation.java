@@ -1,7 +1,6 @@
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-
 /**
  * This class represents an accommodation that has specific characteristics and is provided by an Accommodation Provider
  * for a Client to book.
