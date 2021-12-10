@@ -5,8 +5,8 @@ import java.time.format.DateTimeFormatter;
 
 /**
  * In this class the users and the accommodations are initialised and some functions are called to test if the project works as expected.
- * @author: G. Bohoris
- * @author: I. Papoudis
+ * @author G. Bohoris
+ * @author I. Papoudis
  */
 public class BookingApp {
 

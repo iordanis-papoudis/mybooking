@@ -5,8 +5,8 @@ import java.time.format.DateTimeFormatter;
 /**
  * This class represents an accommodation that has specific characteristics and is provided by an Accommodation Provider
  * for a Client to book.
- * @author: G. Bohoris
- * @author: I. Papoudis
+ * @author G. Bohoris
+ * @author I. Papoudis
  */
 public class Accommodation {
     private boolean photos;
