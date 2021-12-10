@@ -70,7 +70,7 @@ public class Accommodation {
     }
 
     /**
-     * A setter for the maxdays field.
+     * A setter for the maxdays (maximum number of days the accommodation can be booked for) field.
      * @param maxDays the maximum number of days the accommodation can be booked for.
      */
     public void setMaxDays(int maxDays) {
