@@ -11,8 +11,8 @@ public class User {
     private final String username;
     private final String password;
     private boolean login;
-    private  String authorization;
-    private ArrayList<String> messages;
+    private String authorization;
+    private final ArrayList<String> messages;
 
     /**
      * This is the constructor of the class User.
