@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 
 /**
-* The User class represents all three types of people that are affiliated with the site: Clients,Accommodation Providers
+* The User class represents all three types of people that are affiliated with the site: Clients, Accommodation Providers
  * and Site Administrators.
 
  */
