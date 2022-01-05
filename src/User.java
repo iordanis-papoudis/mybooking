@@ -1,3 +1,4 @@
+import java.io.Serializable;
 import java.util.ArrayList;
 
 /**
@@ -6,7 +7,7 @@ import java.util.ArrayList;
  * @author G. Bohoris
  * @author I. Papoudis
  */
-public class User {
+public class User implements Serializable {
 
     private final String username;
     private final String password;

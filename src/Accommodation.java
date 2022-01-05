@@ -1,3 +1,4 @@
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -7,7 +8,7 @@ import java.time.format.DateTimeFormatter;
  * @author G. Bohoris
  * @author I. Papoudis
  */
-public class Accommodation {
+public class Accommodation implements Serializable {
     private boolean photos;
     private double price;
     private double squareMetres;

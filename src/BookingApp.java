@@ -10,8 +10,12 @@ public class BookingApp {
 
 
     public static void main(String[] args) {
+
         AccomDatabase accomDB = new AccomDatabase();
+        accomDB.read();
         UserDatabase userDB = new UserDatabase();
+        accomDB.displayAccoms();
+
 
         Admin admin = new Admin("admin", "1234", userDB);
         admin.userLogin(admin.getUsername(), admin.getPassword(), userDB);
@@ -20,7 +24,10 @@ public class BookingApp {
         provider1.register(userDB, admin);
         provider1.userLogin(provider1.getUsername(), provider1.getPassword(), userDB);
         provider1.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
-        provider1.addAccom(true, 1000.0, 100.0, true, true,30, Accommodation.AccomType.MAISONETTE, accomDB);
+        accomDB.write();
+        userDB.write();
+
+       /* provider1.addAccom(true, 1000.0, 100.0, true, true,30, Accommodation.AccomType.MAISONETTE, accomDB);
         provider1.displayAccom(accomDB);
         provider1.editAccom(1, false, 100.0, 11.0, false, false,23, accomDB);
         provider1.deleteAccom(2, accomDB);
@@ -72,6 +79,6 @@ public class BookingApp {
        Accommodation accom= list.get(0);
        admin.displayAccom(accom);
 
-       admin.displayUsers(userDB);
+       admin.displayUsers(userDB);*/
     }
 }

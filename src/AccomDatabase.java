@@ -1,3 +1,5 @@
+import java.io.*;
+import java.nio.file.Files;
 import java.util.ArrayList;
 /**
  * This class represents the database where the information of every registered Accommodation is stored
@@ -118,5 +120,33 @@ public class AccomDatabase {
 
     public void remove(Accommodation accom) {
         accomDB.remove(accom);
+    }
+
+
+    public void read()
+    {
+        try(ObjectInputStream in=new ObjectInputStream(new FileInputStream("AccomDatabase.bin")))
+        {
+            accomDB=(ArrayList<Accommodation>) in.readObject();
+        }
+        catch(IOException | ClassNotFoundException e)
+        {
+            System.out.println("Data could not be loaded");
+        }
+
+    }
+
+
+    public void write()
+    {
+
+        try(ObjectOutputStream out=new ObjectOutputStream(new FileOutputStream("AccomDatabase.bin")))
+        {
+            out.writeObject(accomDB);
+        }
+        catch(IOException e)
+        {
+            System.out.println("Data could not be stored");
+        }
     }
 }

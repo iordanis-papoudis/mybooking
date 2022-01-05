@@ -1,3 +1,6 @@
+import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 
 /**
@@ -70,4 +73,33 @@ public class UserDatabase {
         System.out.println();
         return false;
     }
+
+
+    public void read()
+    {
+        try(ObjectInputStream in=new ObjectInputStream(new FileInputStream("UserDatabase.bin")))
+        {
+            userDB=(ArrayList<User>) in.readObject();
+        }
+        catch(IOException | ClassNotFoundException e)
+        {
+            System.out.println("Data could not be loaded");
+        }
+
+    }
+
+
+    public void write()
+    {
+
+        try(ObjectOutputStream out=new ObjectOutputStream(new FileOutputStream("UserDatabase.bin")))
+        {
+            out.writeObject(userDB);
+        }
+        catch(IOException e)
+        {
+            System.out.println("Data could not be stored");
+        }
+    }
 }
+
