@@ -25,7 +25,7 @@ public class BookingApp {
         provider1.userLogin(provider1.getUsername(), provider1.getPassword(), userDB);
         provider1.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
         accomDB.write();
-        userDB.write();
+       // userDB.write();
 
        /* provider1.addAccom(true, 1000.0, 100.0, true, true,30, Accommodation.AccomType.MAISONETTE, accomDB);
         provider1.displayAccom(accomDB);
