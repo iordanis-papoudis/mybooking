@@ -21,7 +21,7 @@ public class BookingApp {
         admin.userLogin(admin.getUsername(), admin.getPassword(), userDB);
 
         Provider provider1 = new Provider("BOOKER", "123", "Thessaloniki");
-        provider1.register(userDB, admin);
+        provider1.register(userDB, (Admin)userDB.searchUser("admin"));
         provider1.userLogin(provider1.getUsername(), provider1.getPassword(), userDB);
         provider1.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
         accomDB.write();
@@ -77,8 +77,11 @@ public class BookingApp {
        client.displayCancels();
 
        Accommodation accom= list.get(0);
-       admin.displayAccom(accom);
+       admin.displayAccom(accom);*/
+        //userDB.read();
+        userDB.displayUsers();
+        userDB.write();
 
-       admin.displayUsers(userDB);*/
+
     }
 }

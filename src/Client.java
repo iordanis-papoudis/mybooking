@@ -73,18 +73,19 @@ public class Client extends User{
      * @param admin An admin to check the user's registration form and register them to the database.
      */
 
-    public void register(UserDatabase userDB, Admin admin) {
+    public int register(UserDatabase userDB, Admin admin) {
         if (admin.addClient(this, userDB)) {
             System.out.println("Successful user registration");
             System.out.println();
-            return;
+            return 0;
         } else if (admin.isLoggedIn()) {
             System.out.println("This username is already taken!");
             System.out.println();
-            return;
+            return -1;
         }
         System.out.println("This action could not be performed!");
         System.out.println();
+        return -2;
     }
 
     /**

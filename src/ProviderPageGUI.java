@@ -1,0 +1,199 @@
+import javax.swing.*;
+import javax.swing.event.MouseInputAdapter;
+import javax.swing.event.MouseInputListener;
+import javax.xml.stream.Location;
+import java.awt.*;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.awt.event.MouseListener;
+import java.time.format.DateTimeFormatter;
+
+public class ProviderPageGUI extends JFrame {
+
+    JPanel panel;
+    JMenuBar menuBar;
+    JMenu menu1;
+    JMenu menu2;
+    JSplitPane splitPane;
+    JList<String> jList;
+    JPanel listPanel;
+
+    public ProviderPageGUI(Provider provider, AccomDatabase accomDB)
+    {
+        setTitle("Your Page");
+        Toolkit t = Toolkit.getDefaultToolkit();
+        Dimension d = t.getScreenSize();
+        this.setSize(d.width, d.height);
+        this.setLocationRelativeTo(null);
+        setResizable(true);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+        panel=new JPanel();
+        this.add(panel);
+
+        menuBar=new JMenuBar();
+        menu1=new JMenu("Accommodations");
+        menu2=new JMenu("Messages");
+
+        menuBar.add(menu1);
+        menuBar.add(menu2);
+
+        JMenuItem addAc = new JMenuItem("Add Accommodation");
+        JMenuItem editAc= new JMenuItem("Edit Accommodation");
+        JMenuItem deleteAc= new JMenuItem("Delete Accommodation");
+        JMenuItem searchAc= new JMenuItem("Search Accommodation");
+
+        menu1.add(addAc);
+        menu1.add(editAc);
+        menu1.add(deleteAc);
+        menu1.add(searchAc);
+
+        setJMenuBar(menuBar);
+
+        JLabel nameLabel = new JLabel("Username: " +provider.getUsername());
+        JLabel areaLabel = new JLabel("Location: "+provider.getLocation());
+        JLabel totalResLabel = new JLabel("Total Reservations: " +provider.getTotalReservations());
+        JLabel totalCanLabel = new JLabel("Total Cancellations: " +provider.getTotalCancellations());
+
+
+        FlowLayout layout = new FlowLayout();
+        layout.setHgap(1000);
+        layout.setVgap(30);
+        layout.setAlignment(FlowLayout.CENTER);
+        nameLabel.setFont (new Font(nameLabel.getFont().getName(), Font.PLAIN, nameLabel.getFont().getSize()+20));
+        areaLabel.setFont (new Font(areaLabel.getFont().getName(), Font.PLAIN, areaLabel.getFont().getSize()+10));
+        totalResLabel.setFont (new Font(totalResLabel.getFont().getName(), Font.PLAIN, totalResLabel.getFont().getSize()+10));
+        totalCanLabel.setFont (new Font(totalCanLabel.getFont().getName(), Font.PLAIN, totalCanLabel.getFont().getSize()+10));
+
+        panel.add(nameLabel);
+        panel.add(areaLabel);
+        panel.add(totalResLabel);
+        panel.add(totalCanLabel);
+
+        panel.setLayout(layout);
+
+
+        DefaultListModel<String> l1 = new DefaultListModel<>();
+
+
+
+        for (Accommodation accom : accomDB.searchAccomProvider(provider.getUsername())) {
+            l1.addElement("Accommodation #"+ accom.getId());
+        }
+
+        jList=new JList<>(l1);
+        jList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+       // JScrollPane listScroller = new JScrollPane();
+        //listScroller.setViewportView(jList);
+
+        listPanel = new JPanel();
+        GridLayout grid = new GridLayout(11, 2, 20, 10);
+        listPanel.setLayout(grid);
+
+        splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,jList,listPanel);
+        splitPane.setPreferredSize(new Dimension(700,400));
+
+
+        panel.add(splitPane);
+
+        JLabel[] labels=new JLabel[22];
+        for(int i=0;i<22;i++)
+        {
+            labels[i]=new JLabel();
+
+        }
+        for(int i=0;i<22;i++)
+        {
+            listPanel.add(labels[i]);
+        }
+
+
+
+
+        MouseListener selectedAccom = new MouseInputAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                if(e.getClickCount()>=1)
+                {
+                    String selectedItem= jList.getSelectedValue();
+                    //selectedItem.split("#");
+                    if(selectedItem!=null)
+                    {
+                        String id=selectedItem.replaceFirst("Accommodation #","");
+                        int accomID=Integer.parseInt(id);
+                        Accommodation accom=provider.searchAccom(accomID,accomDB);
+
+
+                        labels[0].setText(" Accommodation: ");
+                        labels[1].setText(""+accom.getId());
+                        labels[2].setText(" Type: ");
+                        labels[3].setText(""+accom.getDescription().toString().replace('_', '-'));
+                        labels[4].setText(" Price: ");
+                        labels[5].setText(""+accom.getPrice());
+                        labels[6].setText(" Square Metres: ");
+                        labels[7].setText(""+accom.getSquareMetres());
+                        labels[8].setText(" Photos: ");
+                        if(accom.hasPhotos())
+                            labels[9].setText("Available");
+                        else
+                            labels[9].setText("Unavailable");
+
+                        labels[10].setText(" WiFi: ");
+                        if(accom.hasWifi())
+                            labels[11].setText("Available");
+                        else
+                            labels[11].setText("Unavailable");
+
+                        labels[12].setText(" Parking Space: ");
+                        if(accom.hasParkingSpace())
+                            labels[13].setText("Available");
+                        else
+                            labels[13].setText("Unavailable");
+
+                        labels[14].setText(" Availability: ");
+                        labels[16].setText(" Current Client: ");
+                        labels[18].setText(" Reservation Deadline: ");
+                        if(accom.isAvailable())
+                        {
+                            labels[15].setText("Not Reserved");
+                            labels[17].setText("-");
+                            labels[19].setText("-");
+                        }
+                        else
+                        {
+                            labels[15].setText("Unavailable");
+                            labels[17].setText(""+accom.getCurrentClient());
+                            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                            labels[19].setText(""+dtf.format(accom.getDeadline()));
+                        }
+                        labels[20].setText(" Max Days of Reservation: ");
+                        labels[21].setText(""+accom.getMaxDays());
+
+
+
+                    }
+                }
+            }
+        };
+        jList.addMouseListener(selectedAccom);
+        panel.setBackground(Color.getHSBColor(172, 80, 67));
+        panel.setVisible(true);
+        this.setVisible(true);
+    }
+
+
+
+    public static void main(String[] args){
+        AccomDatabase accomDB = new AccomDatabase();
+        UserDatabase userDB = new UserDatabase();
+        userDB.read();
+        accomDB.read();
+        Provider provider=new Provider("HotelTrivago","2344","Athens");
+        provider.register(userDB, (Admin)userDB.searchUser("admin"));
+        provider.userLogin(provider.getUsername(), provider.getPassword(), userDB);
+        provider.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
+        ProviderPageGUI homePage = new ProviderPageGUI(provider,accomDB);
+    }
+}

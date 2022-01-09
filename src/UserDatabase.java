@@ -28,6 +28,8 @@ public class UserDatabase {
         userDB.add(user);
     }
 
+    public void remove(User user){userDB.remove(user);}
+
     /**
      * This method searches the database for a user based on their username.
      * @param aUsername a String that contains a username.
@@ -59,19 +61,19 @@ public class UserDatabase {
      * @param password a String that contains a password.
      * @return whether the user has logged in successfully or not.
      */
-    public boolean login(String username, String password) {
+    public int login(String username, String password) {
         User user = searchUser(username);
         if (user != null) {
             if (user.getPassword().equals(password)) {
-                return true;
+                return 0;
             }
             System.out.println("Incorrect Password!");
             System.out.println();
-            return false;
+            return -1;
         }
         System.out.println("Incorrect Username!");
         System.out.println();
-        return false;
+        return -2;
     }
 
 

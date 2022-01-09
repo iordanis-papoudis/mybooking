@@ -283,4 +283,8 @@ public class Accommodation implements Serializable {
 
     }
 
+    @Override
+    public String toString() {
+        return "Accommodation "+ getId();
+    }
 }

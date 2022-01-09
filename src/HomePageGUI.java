@@ -10,7 +10,10 @@ public class HomePageGUI extends JFrame {
     private void makeFrame(){
         UserDatabase userDB = new UserDatabase();
         userDB.read();
-        Admin admin = new Admin("admin", "1234", userDB);
+        if(userDB.searchUser("admin")!=null)
+            userDB.remove(userDB.searchUser("admin"));
+
+        Admin admin=new Admin("admin","1234",userDB);
         admin.userLogin(admin.getUsername(), admin.getPassword(), userDB);
         setTitle("Home Page");
         Toolkit t = Toolkit.getDefaultToolkit();
@@ -35,6 +38,7 @@ public class HomePageGUI extends JFrame {
         panel.add(introLabel1);
         panel.add(introLabel2);
         panel.add(introLabel3);
+
         JButton regButton = new JButton("Register");
         JButton logButton = new JButton("Log In");
         regButton.setPreferredSize(new Dimension(200, 100));
@@ -46,6 +50,12 @@ public class HomePageGUI extends JFrame {
                 createRegGUI(userDB, admin);
             }
         });
+        logButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e){
+                createLogGUI(userDB);
+            }
+        });
+
         panel.add(regButton);
         panel.add(logButton);
         setVisible(true);
@@ -54,6 +64,11 @@ public class HomePageGUI extends JFrame {
     public void createRegGUI(UserDatabase userDB, Admin admin) {
         RegisterGUI rGUI = new RegisterGUI(this, userDB, admin);
     }
+
+    public void createLogGUI(UserDatabase userDB) {
+        LogInGUI lGUI = new LogInGUI(this, userDB);
+    }
+
 
     public static void main(String[] args){
        HomePageGUI homePage = new HomePageGUI();

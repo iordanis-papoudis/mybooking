@@ -185,8 +185,11 @@ public class User implements Serializable {
      * @param password the password that the user enters to log in.
      * @param userDB the database where the information of every registered user is stored.
      */
-    public void userLogin(String username, String password, UserDatabase userDB) {
-        login = userDB.login(username, password);
+    public int userLogin(String username, String password, UserDatabase userDB) {
+        int errorCheck=userDB.login(username, password);
+        if(errorCheck==0)
+            login =true;
+        return errorCheck;
     }
 
     /**
