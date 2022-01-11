@@ -3,10 +3,7 @@ import javax.swing.event.MouseInputAdapter;
 import javax.swing.event.MouseInputListener;
 import javax.xml.stream.Location;
 import java.awt.*;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
+import java.awt.event.*;
 import java.time.format.DateTimeFormatter;
 
 public class ProviderPageGUI extends JFrame {
@@ -50,6 +47,58 @@ public class ProviderPageGUI extends JFrame {
         menu1.add(searchAc);
 
         setJMenuBar(menuBar);
+
+        addAc.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createAddAccomGUI(provider,accomDB);
+                accomDB.read();                                                            //JList should refresh every time the provider returns to their page
+                DefaultListModel<String> l1 = new DefaultListModel<>();
+
+                for (Accommodation accom : accomDB.searchAccomProvider(provider.getUsername())) {
+                    l1.addElement("Accommodation #"+ accom.getId());
+                }
+
+                jList=new JList<>(l1);
+                jList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+                listPanel = new JPanel();
+                GridLayout grid = new GridLayout(11, 2, 20, 10);
+                listPanel.setLayout(grid);
+
+                splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,jList,listPanel);
+                splitPane.setPreferredSize(new Dimension(700,400));
+
+                panel.add(splitPane);
+
+            }
+        });
+
+        editAc.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createEditAccomGUI(provider,accomDB);
+                accomDB.read();                                                            //JList should refresh every time the provider returns to their page
+                DefaultListModel<String> l1 = new DefaultListModel<>();
+
+                for (Accommodation accom : accomDB.searchAccomProvider(provider.getUsername())) {
+                    l1.addElement("Accommodation #"+ accom.getId());
+                }
+
+                jList=new JList<>(l1);
+                jList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+
+                listPanel = new JPanel();
+                GridLayout grid = new GridLayout(11, 2, 20, 10);
+                listPanel.setLayout(grid);
+
+                splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,jList,listPanel);
+                splitPane.setPreferredSize(new Dimension(700,400));
+
+                panel.add(splitPane);
+
+            }
+        });
 
         JLabel nameLabel = new JLabel("Username: " +provider.getUsername());
         JLabel areaLabel = new JLabel("Location: "+provider.getLocation());
@@ -126,35 +175,35 @@ public class ProviderPageGUI extends JFrame {
                         Accommodation accom=provider.searchAccom(accomID,accomDB);
 
 
-                        labels[0].setText(" Accommodation: ");
+                        labels[0].setText("    Accommodation: ");
                         labels[1].setText(""+accom.getId());
-                        labels[2].setText(" Type: ");
+                        labels[2].setText("    Type: ");
                         labels[3].setText(""+accom.getDescription().toString().replace('_', '-'));
-                        labels[4].setText(" Price: ");
+                        labels[4].setText("    Price: ");
                         labels[5].setText(""+accom.getPrice());
-                        labels[6].setText(" Square Metres: ");
+                        labels[6].setText("    Square Metres: ");
                         labels[7].setText(""+accom.getSquareMetres());
-                        labels[8].setText(" Photos: ");
+                        labels[8].setText("    Photos: ");
                         if(accom.hasPhotos())
                             labels[9].setText("Available");
                         else
                             labels[9].setText("Unavailable");
 
-                        labels[10].setText(" WiFi: ");
+                        labels[10].setText("    WiFi: ");
                         if(accom.hasWifi())
                             labels[11].setText("Available");
                         else
                             labels[11].setText("Unavailable");
 
-                        labels[12].setText(" Parking Space: ");
+                        labels[12].setText("    Parking Space: ");
                         if(accom.hasParkingSpace())
                             labels[13].setText("Available");
                         else
                             labels[13].setText("Unavailable");
 
-                        labels[14].setText(" Availability: ");
-                        labels[16].setText(" Current Client: ");
-                        labels[18].setText(" Reservation Deadline: ");
+                        labels[14].setText("    Availability: ");
+                        labels[16].setText("    Current Client: ");
+                        labels[18].setText("    Reservation Deadline: ");
                         if(accom.isAvailable())
                         {
                             labels[15].setText("Not Reserved");
@@ -168,7 +217,7 @@ public class ProviderPageGUI extends JFrame {
                             DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
                             labels[19].setText(""+dtf.format(accom.getDeadline()));
                         }
-                        labels[20].setText(" Max Days of Reservation: ");
+                        labels[20].setText("    Max Days of Reservation: ");
                         labels[21].setText(""+accom.getMaxDays());
 
 
@@ -183,7 +232,13 @@ public class ProviderPageGUI extends JFrame {
         this.setVisible(true);
     }
 
+    private void createAddAccomGUI(Provider provider, AccomDatabase accomDB) {
+        AddAccomGUI ad = new AddAccomGUI(this, provider, accomDB);
+    }
 
+    private void createEditAccomGUI(Provider provider, AccomDatabase accomDB) {
+        EditAccomGUI ed = new EditAccomGUI(this, provider, accomDB);
+    }
 
     public static void main(String[] args){
         AccomDatabase accomDB = new AccomDatabase();
@@ -193,7 +248,8 @@ public class ProviderPageGUI extends JFrame {
         Provider provider=new Provider("HotelTrivago","2344","Athens");
         provider.register(userDB, (Admin)userDB.searchUser("admin"));
         provider.userLogin(provider.getUsername(), provider.getPassword(), userDB);
-        provider.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
+        //provider.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
         ProviderPageGUI homePage = new ProviderPageGUI(provider,accomDB);
+        accomDB.displayAccoms();
     }
 }

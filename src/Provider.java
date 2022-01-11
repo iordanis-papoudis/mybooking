@@ -135,6 +135,10 @@ public class Provider extends User {
     }
 
 
+    public int getAccomCounter() {
+        return accomCounter;
+    }
+
     /**
      * Method that registers an object of Accommodation to the database. (Note: The accommodation counter is used to
      * generate every accommodation's id).
@@ -178,9 +182,10 @@ public class Provider extends User {
      * @param wifi Whether the specific accommodation has available wi-fi.
      * @param maxDays The maximum amount of days this specific accommodation can be reserved for.
      * @param accomDB The database where all accommodations are registered.
+     * @return Whether the accommodation's characteristics have been edited successfully or not.
      */
 
-    public void editAccom(int id, boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,int maxDays, AccomDatabase accomDB)
+    public boolean editAccom(int id, boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,int maxDays, AccomDatabase accomDB)
     {
         Accommodation accom = accomDB.searchAccom(id, this.getUsername());
         if (accom != null) {
@@ -190,7 +195,9 @@ public class Provider extends User {
             accom.setParkingSpace(parkingSpace);
             accom.setWifi(wifi);
             accom.setMaxDays(maxDays);
+            return true;
         }
+        return false;
     }
 
     /**

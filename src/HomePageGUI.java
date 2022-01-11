@@ -61,11 +61,11 @@ public class HomePageGUI extends JFrame {
         setVisible(true);
     }
 
-    public void createRegGUI(UserDatabase userDB, Admin admin) {
+    private void createRegGUI(UserDatabase userDB, Admin admin) {
         RegisterGUI rGUI = new RegisterGUI(this, userDB, admin);
     }
 
-    public void createLogGUI(UserDatabase userDB) {
+    private void createLogGUI(UserDatabase userDB) {
         LogInGUI lGUI = new LogInGUI(this, userDB);
     }
 
