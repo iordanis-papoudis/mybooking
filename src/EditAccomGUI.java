@@ -94,13 +94,13 @@ public class EditAccomGUI extends JDialog {
             public void actionPerformed(ActionEvent actEv) {
                 if (idTextField.getText().isBlank() || priceTextField.getText().isBlank() || squareMetresTextField.getText().isBlank() || maxDaysTextField.getText().isBlank()) {
                     JOptionPane.showMessageDialog(null, "All the fields must be specified!", "Error!", JOptionPane.ERROR_MESSAGE);
-                } else {  //int id, boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi,int maxDays
+                } else {
                     try {
                         int anId = Integer.parseInt(idTextField.getText());
                         double aPrice = Double.parseDouble(priceTextField.getText());
                         double sqMetres = Double.parseDouble(squareMetresTextField.getText());
                         int someMaxDays = Integer.parseInt(maxDaysTextField.getText());
-                        if (anId > 0 && anId < provider.getAccomCounter() && aPrice > 0 && sqMetres > 0 && someMaxDays > 0) {
+                        if (anId > 0 && anId <= provider.getAccomCounter() && aPrice > 0 && sqMetres > 0 && someMaxDays > 0) {
                             if (provider.editAccom(anId, photosCheckBox.isSelected(), aPrice, sqMetres, parkingSpaceCheckBox.isSelected(), wifiCheckBox.isSelected(), someMaxDays, accomDB)) {
                                 JOptionPane.showMessageDialog(null, "Your accommodation has been successfully edited!", "Successful Edit", JOptionPane.INFORMATION_MESSAGE);
                                 accomDB.write();
