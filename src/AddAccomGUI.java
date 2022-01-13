@@ -113,9 +113,6 @@ public class AddAccomGUI  extends JDialog{
                             case "Hotel Room":
                                 description = Accommodation.AccomType.HOTEL_ROOM;
                                 break;
-                            case "Apartment":
-                                description = Accommodation.AccomType.APARTMENT;
-                                break;
                             case "Maisonette":
                                 description = Accommodation.AccomType.MAISONETTE;
                                 break;

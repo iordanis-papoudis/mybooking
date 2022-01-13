@@ -19,6 +19,10 @@ public class UserDatabase {
         userDB = new ArrayList<>();
     }
 
+    public ArrayList<User> getUserDB() {
+        return userDB;
+    }
+
     /**
      * This method adds a new user to the database.
      * @param user an object of class User

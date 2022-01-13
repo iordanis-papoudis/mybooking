@@ -1,6 +1,9 @@
 import javax.swing.*;
 import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
 public class ClientPageGUI extends JFrame {
 
@@ -13,8 +16,10 @@ public class ClientPageGUI extends JFrame {
     JList<String> jList;
     JPanel listPanel;
     JPanel searchPanel;
+    ArrayList<Accommodation> searchResults;
+    JPanel searchResultsPanel;
 
-    public ClientPageGUI(Client client, AccomDatabase accomDB) {
+    public ClientPageGUI(Client client, UserDatabase userDB, AccomDatabase accomDB) {
         setTitle("Your Page");
         Toolkit t = Toolkit.getDefaultToolkit();
         Dimension d = t.getScreenSize();
@@ -58,11 +63,29 @@ public class ClientPageGUI extends JFrame {
         panel.setLayout(layout);
 
         searchPanel =new JPanel();
+        searchResultsPanel = new JPanel();
         //searchPanel.setPreferredSize(new Dimension(600,40));
         panel.add(searchPanel);
+        panel.add(searchResultsPanel);
 
-        JButton searchButton= new JButton("Search an Accommodation");
+        JButton searchButton= new JButton("Search Accommodations");
         searchPanel.add(searchButton);
+
+        JLabel resultsLabel = new JLabel();
+        searchResultsPanel.add(resultsLabel);
+        searchResults = new ArrayList<>();
+        searchButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                searchResults = createSearchAccomGUI(client, userDB, accomDB);
+                if (searchResults != null) {            //addElement στο Default List Model και όλα τα υπόλοιπα να γίνονται απ' έξω (αρχικοποιήσεις, κ.τ.λ.)
+                    resultsLabel.setText("Your search came up with "+searchResults.size()+" result(s).");
+                    //initSplitPane();
+                } else {
+                    resultsLabel.setText("No results found.");
+                }
+            }
+        });
 
         initSplitPane();
 
@@ -88,7 +111,9 @@ public class ClientPageGUI extends JFrame {
 
 
         DefaultListModel<String> l1 = new DefaultListModel<>();
-
+        for (Accommodation accom : searchResults) {
+            l1.addElement("Accommodation #"+accom.getId()+" by "+accom.getProvider().getUsername());
+        }
 
 
         jList=new JList<>(l1);
@@ -157,6 +182,10 @@ public class ClientPageGUI extends JFrame {
         labels[21].setText(""+accom.getMaxDays());
     }
 
+    private ArrayList<Accommodation> createSearchAccomGUI(Client client, UserDatabase userDB, AccomDatabase accomDB) {
+        SearchAccomGUI search = new SearchAccomGUI(this, client, userDB, accomDB);
+        return search.getSearchResults();
+    }
 
     public static void main(String[] args){
         AccomDatabase accomDB = new AccomDatabase();
@@ -167,7 +196,7 @@ public class ClientPageGUI extends JFrame {
         client.register(userDB, (Admin)userDB.searchUser("admin"));
         client.userLogin(client.getUsername(), client.getPassword(), userDB);
         //provider.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
-        ClientPageGUI homePage = new ClientPageGUI(client,accomDB);
+        ClientPageGUI homePage = new ClientPageGUI(client, userDB, accomDB);
         //accomDB.displayAccoms();
     }
 }
