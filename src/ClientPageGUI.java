@@ -51,7 +51,7 @@ public class ClientPageGUI extends JFrame {
         menu1.add(viewRes);
         menu2.add(viewCan);
 
-
+        //
         viewRes.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
