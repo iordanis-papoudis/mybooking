@@ -2,8 +2,6 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.ItemEvent;
-import java.awt.event.ItemListener;
 import java.util.ArrayList;
 import java.util.HashSet;
 
@@ -96,7 +94,7 @@ public class SearchAccomGUI extends JDialog {
 
         String[] locationsArray = new String[locations.size()];
         locationsArray = locations.toArray(locationsArray);
-        JComboBox<String> areaComboBox = new JComboBox<String>(locationsArray);
+        JComboBox<String> areaComboBox = new JComboBox<>(locationsArray);
 
         JCheckBox photosCheckBox = new JCheckBox();
         JCheckBox parkingSpaceCheckBox = new JCheckBox();
@@ -159,16 +157,11 @@ public class SearchAccomGUI extends JDialog {
                     }
                     Accommodation.AccomType description;
                     if(hotelRadioButton.isSelected() || apartmentRadioButton.isSelected() || maisonetteRadioButton.isSelected()) {
-                        switch (buttonGroup.getSelection().getActionCommand()) {
-                            case "Hotel Room":
-                                description = Accommodation.AccomType.HOTEL_ROOM;
-                                break;
-                            case "Maisonette":
-                                description = Accommodation.AccomType.MAISONETTE;
-                                break;
-                            default:
-                                description = Accommodation.AccomType.APARTMENT;
-                        }
+                        description = switch (buttonGroup.getSelection().getActionCommand()) {
+                            case "Hotel Room" -> Accommodation.AccomType.HOTEL_ROOM;
+                            case "Maisonette" -> Accommodation.AccomType.MAISONETTE;
+                            default -> Accommodation.AccomType.APARTMENT;
+                        };
                     } else  {
                         description = null;
                     }

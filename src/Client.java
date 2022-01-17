@@ -102,7 +102,7 @@ public class Client extends User{
         if (this.isLoggedIn()) {
             if(accom.isAvailable())
             {
-                if(days<=accom.getMaxDays()) {
+                if(days>0 && days<=accom.getMaxDays()) {
                     accom.setAvailability(false);
                     accom.setCurrentClient(this.getUsername());
                     LocalDate now=LocalDate.now();

@@ -209,7 +209,8 @@ public class Provider extends User {
 
     public boolean deleteAccom(int id, AccomDatabase accomDB) {
         Accommodation accom = accomDB.searchAccom(id, this.getUsername());
-        if (accom != null) {
+        if(accom.isAvailable())
+        {
             accomDB.remove(accom);
             return true;
         }

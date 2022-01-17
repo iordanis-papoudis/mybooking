@@ -108,17 +108,11 @@ public class AddAccomGUI  extends JDialog{
                         double aPrice = Double.parseDouble(priceTextField.getText());
                         double sqMetres = Double.parseDouble(squareMetresTextField.getText());
                         int someMaxDays = Integer.parseInt(maxDaysTextField.getText());
-                        Accommodation.AccomType description;
-                        switch (buttonGroup.getSelection().getActionCommand()) {
-                            case "Hotel Room":
-                                description = Accommodation.AccomType.HOTEL_ROOM;
-                                break;
-                            case "Maisonette":
-                                description = Accommodation.AccomType.MAISONETTE;
-                                break;
-                            default:
-                                description = Accommodation.AccomType.APARTMENT;
-                        }
+                        Accommodation.AccomType description = switch (buttonGroup.getSelection().getActionCommand()) {
+                            case "Hotel Room" -> Accommodation.AccomType.HOTEL_ROOM;
+                            case "Maisonette" -> Accommodation.AccomType.MAISONETTE;
+                            default -> Accommodation.AccomType.APARTMENT;
+                        };
                         if (aPrice > 0 && sqMetres > 0 && someMaxDays > 0) {
                             provider.addAccom(photosCheckBox.isSelected(), aPrice, sqMetres, parkingSpaceCheckBox.isSelected(), wifiCheckBox.isSelected(), someMaxDays, description, accomDB);
                             JOptionPane.showMessageDialog(null, "The new accommodation has been successfully added to your accommodation list!", "Successful Addition", JOptionPane.INFORMATION_MESSAGE);

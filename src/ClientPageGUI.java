@@ -1,7 +1,9 @@
 import javax.swing.*;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import javax.swing.event.MouseInputAdapter;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
@@ -14,10 +16,14 @@ public class ClientPageGUI extends JFrame {
     JMenu menu3;
     JSplitPane splitPane;
     JList<String> jList;
+    JPanel infoPanel;
     JPanel listPanel;
+    JPanel reservePanel;
+    JButton reserveButton;
     JPanel searchPanel;
     ArrayList<Accommodation> searchResults;
     JPanel searchResultsPanel;
+    Accommodation acc;
 
     public ClientPageGUI(Client client, UserDatabase userDB, AccomDatabase accomDB) {
         setTitle("Your Page");
@@ -39,6 +45,26 @@ public class ClientPageGUI extends JFrame {
         menuBar.add(menu1);
         menuBar.add(menu2);
         menuBar.add(menu3);
+        JMenuItem viewRes = new JMenuItem("View Reservations");
+        JMenuItem viewCan= new JMenuItem("View Cancellations");
+
+        menu1.add(viewRes);
+        menu2.add(viewCan);
+
+
+        viewRes.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createViewListsGUI(accomDB,client,"Your Reservations");
+            }
+        });
+
+        viewCan.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createViewListsGUI(accomDB,client,"Your Cancellations");
+            }
+        });
 
         setJMenuBar(menuBar);
 
@@ -74,46 +100,9 @@ public class ClientPageGUI extends JFrame {
         JLabel resultsLabel = new JLabel();
         searchResultsPanel.add(resultsLabel);
         searchResults = new ArrayList<>();
-        searchButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                searchResults = createSearchAccomGUI(client, userDB, accomDB);
-                if (searchResults != null) {            //addElement στο Default List Model και όλα τα υπόλοιπα να γίνονται απ' έξω (αρχικοποιήσεις, κ.τ.λ.)
-                    resultsLabel.setText("Your search came up with "+searchResults.size()+" result(s).");
-                    //initSplitPane();
-                } else {
-                    resultsLabel.setText("No results found.");
-                }
-            }
-        });
-
-        initSplitPane();
-
-
-
-
-
-
-
-
-
-
-
-
-
-        this.setVisible(true);
-
-
-    }
-
-    public void initSplitPane()
-    {
-
 
         DefaultListModel<String> l1 = new DefaultListModel<>();
-        for (Accommodation accom : searchResults) {
-            l1.addElement("Accommodation #"+accom.getId()+" by "+accom.getProvider().getUsername());
-        }
+
 
 
         jList=new JList<>(l1);
@@ -124,67 +113,166 @@ public class ClientPageGUI extends JFrame {
         listPanel = new JPanel();
         GridLayout grid = new GridLayout(9, 2, 20, 10);
         listPanel.setLayout(grid);
+        listPanel.setPreferredSize(new Dimension(400,280));
 
-        splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,scrollPane,listPanel);
+        reservePanel=new JPanel();
+        reserveButton=new JButton("Reserve");
+        reserveButton.setVisible(false);
+        reservePanel.add(reserveButton,BorderLayout.CENTER);
+        reservePanel.setPreferredSize(new Dimension(100,30));
+
+
+        infoPanel= new JPanel();
+        infoPanel.add(listPanel);
+        infoPanel.add(reservePanel);
+        FlowLayout layout1 = new FlowLayout();
+        layout1.setHgap(220);
+        layout1.setVgap(30);
+        layout.setAlignment(FlowLayout.CENTER);
+        infoPanel.setLayout(layout1);
+        infoPanel.setPreferredSize(new Dimension(400,400));
+
+
+
+        splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,scrollPane,infoPanel);
         splitPane.setPreferredSize(new Dimension(700,400));
         panel.setBackground(Color.getHSBColor(172, 80, 67));
         panel.add(splitPane);
 
+        searchButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                searchResults = createSearchAccomGUI(client, userDB, accomDB);
+                if (searchResults != null) {            //addElement στο Default List Model και όλα τα υπόλοιπα να γίνονται απ' έξω (αρχικοποιήσεις, κ.τ.λ.)
+                    resultsLabel.setText("Your search came up with "+searchResults.size()+" result(s).");
+                    l1.removeAllElements();
+                    for (Accommodation accom : searchResults) {
+                        l1.addElement("Accommodation #"+accom.getId()+" by "+accom.getProvider().getUsername());
+                    }
 
-        //splitPaneFlag=true;
+
+                } else {
+                    resultsLabel.setText("No results found.");
+                }
+            }
+        });
+
+        JLabel[] labels=new JLabel[18];
+
+        for(int i=0;i<18;i++)
+        {
+            labels[i]=new JLabel();
+
+        }
+
+        for(int i=0;i<18;i++)
+        {
+            listPanel.add(labels[i]);
+        }
+
+        jList.addListSelectionListener(new ListSelectionListener() {
+            @Override
+            public void valueChanged(ListSelectionEvent e) {
+                String selectedItem= jList.getSelectedValue();
+                listPanel.setVisible(true);
+                if(selectedItem!=null)
+                {
+                    String [] s;
+                    s= selectedItem.split(" by ");
+                    s[0]=s[0].replaceFirst("Accommodation #","");
+                    int accomID=Integer.parseInt(s[0]);
+                    ArrayList<Accommodation> accoms= accomDB.searchAccomProvider(s[1]);
+                    for(Accommodation accom: accoms)
+                    {
+                        if (accom.getId()==accomID)
+                        {
+                            acc=accom;
+                            showInformation(accom,labels);
+                            reserveButton.setVisible(true);
+                            break;
+                        }
+                    }
+                }
+
+            }
+        });
+
+        reserveButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String  answer= JOptionPane.showInputDialog(null,"For how many days do you want to reserve this Accommodation?","Make Reservation",JOptionPane.QUESTION_MESSAGE);
+                if(answer.isBlank())
+                {
+                    JOptionPane.showMessageDialog(null, "The required field must be specified!", "Error!", JOptionPane.ERROR_MESSAGE);
+                }
+                else
+                {
+                    try {
+                        int days = Integer.parseInt(answer);
+                        if(client.reserve(acc,days))
+                        {
+                            JOptionPane.showMessageDialog(null, "The reservation has been completed successfully!", "Successful Reservation", JOptionPane.INFORMATION_MESSAGE);
+                            l1.removeElement("Accommodation #"+ acc.getId()+" by " +acc.getProvider().getUsername());
+                            listPanel.setVisible(false);
+                            reserveButton.setVisible(false);
+                        }
+                        else
+                        {
+                            JOptionPane.showMessageDialog(null, "The value is not within the acceptable range!", "Error!", JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+                    catch (NumberFormatException nfe)
+                    {
+                        JOptionPane.showMessageDialog(null, "Text field must contain only numbers", "Error!", JOptionPane.ERROR_MESSAGE);
+                    }
+                }
+            }
+        });
+
+        this.setVisible(true);
     }
 
     public void showInformation(Accommodation accom, JLabel[] labels)
     {
         labels[0].setText("    Accommodation: ");
         labels[1].setText(""+accom.getId());
-        labels[2].setText("    Type: ");
-        labels[3].setText(""+accom.getDescription().toString().replace('_', '-'));
-        labels[4].setText("    Price: ");
-        labels[5].setText(""+accom.getPrice());
-        labels[6].setText("    Square Metres: ");
-        labels[7].setText(""+accom.getSquareMetres());
-        labels[8].setText("    Photos: ");
+        labels[2].setText("    Provider: ");
+        labels[3].setText(""+accom.getProvider().getUsername());
+        labels[4].setText("    Type: ");
+        labels[5].setText(""+accom.getDescription().toString().replace('_', '-'));
+        labels[6].setText("    Price: ");
+        labels[7].setText(""+accom.getPrice());
+        labels[8].setText("    Square Metres: ");
+        labels[9].setText(""+accom.getSquareMetres());
+        labels[10].setText("    Photos: ");
         if(accom.hasPhotos())
-            labels[9].setText("Available");
-        else
-            labels[9].setText("Unavailable");
-
-        labels[10].setText("    WiFi: ");
-        if(accom.hasWifi())
             labels[11].setText("Available");
         else
             labels[11].setText("Unavailable");
 
-        labels[12].setText("    Parking Space: ");
-        if(accom.hasParkingSpace())
+        labels[12].setText("    WiFi: ");
+        if(accom.hasWifi())
             labels[13].setText("Available");
         else
             labels[13].setText("Unavailable");
 
-        labels[14].setText("    Availability: ");
-        labels[16].setText("    Current Client: ");
-        labels[18].setText("    Reservation Deadline: ");
-        if(accom.isAvailable())
-        {
-            labels[15].setText("Not Reserved");
-            labels[17].setText("-");
-            labels[19].setText("-");
-        }
+        labels[14].setText("    Parking Space: ");
+        if(accom.hasParkingSpace())
+            labels[15].setText("Available");
         else
-        {
             labels[15].setText("Unavailable");
-            labels[17].setText(""+accom.getCurrentClient());
-            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-            labels[19].setText(""+dtf.format(accom.getDeadline()));
-        }
-        labels[20].setText("    Max Days of Reservation: ");
-        labels[21].setText(""+accom.getMaxDays());
+
+        labels[16].setText("    Max Days of Reservation: ");
+        labels[17].setText(""+accom.getMaxDays());
     }
 
     private ArrayList<Accommodation> createSearchAccomGUI(Client client, UserDatabase userDB, AccomDatabase accomDB) {
         SearchAccomGUI search = new SearchAccomGUI(this, client, userDB, accomDB);
         return search.getSearchResults();
+    }
+
+    private void createViewListsGUI(AccomDatabase accomDB,Client client,String title){
+        ViewListsGUI view=new ViewListsGUI(this,accomDB,client,title);
     }
 
     public static void main(String[] args){

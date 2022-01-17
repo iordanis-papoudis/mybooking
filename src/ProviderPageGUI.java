@@ -1,10 +1,13 @@
 import javax.swing.*;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
 import javax.swing.event.MouseInputAdapter;
 import javax.swing.event.MouseInputListener;
 import javax.xml.stream.Location;
 import java.awt.*;
 import java.awt.event.*;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 
 public class ProviderPageGUI extends JFrame {
 
@@ -16,7 +19,6 @@ public class ProviderPageGUI extends JFrame {
     JSplitPane splitPane;
     JList<String> jList;
     JPanel listPanel;
-    boolean splitPaneFlag=false;
 
     public ProviderPageGUI(Provider provider, AccomDatabase accomDB)
     {
@@ -49,31 +51,6 @@ public class ProviderPageGUI extends JFrame {
         //menu1.add(searchAc);
 
         setJMenuBar(menuBar);
-
-        addAc.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                createAddAccomGUI(provider,accomDB); //should dispose the page every time it returns;
-
-            }
-        });
-
-        editAc.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                createEditAccomGUI(provider,accomDB);
-
-            }
-        });
-
-        deleteAc.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                createDeleteAccomGUI(provider,accomDB);
-
-            }
-        });
-
 
 
         JLabel nameLabel = new JLabel("Username: " +provider.getUsername());
@@ -111,15 +88,55 @@ public class ProviderPageGUI extends JFrame {
         searchPanel.add(searchButton);
 
 
-        initSplitPane(accomDB,provider);
+        DefaultListModel<String> l1 = new DefaultListModel<>();
 
-        /*if(splitPaneFlag)
-        {
-            panel.add(splitPane);
-        }*/
+        initSplitPane(accomDB,provider,l1);
+
+        jList=new JList<>(l1);
+        jList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        JScrollPane scrollPane= new JScrollPane();
+        scrollPane.setViewportView(jList);
+        jList.setLayoutOrientation(JList.VERTICAL);
+        listPanel = new JPanel();
+        GridLayout grid = new GridLayout(11, 2, 20, 10);
+        listPanel.setLayout(grid);
+
+        splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,scrollPane,listPanel);
+        splitPane.setPreferredSize(new Dimension(700,400));
+        panel.add(splitPane);
+
+
 
 
         panel.add(splitPane);
+
+
+        addAc.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createAddAccomGUI(provider,accomDB);
+                l1.removeAllElements();
+                initSplitPane(accomDB,provider,l1);
+            }
+        });
+
+        editAc.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createEditAccomGUI(provider,accomDB);
+                l1.removeAllElements();
+                initSplitPane(accomDB,provider,l1);
+            }
+        });
+
+        deleteAc.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createDeleteAccomGUI(provider,accomDB);
+                l1.removeAllElements();
+                initSplitPane(accomDB,provider,l1);
+            }
+        });
 
         JLabel[] labels=new JLabel[22];
 
@@ -134,24 +151,24 @@ public class ProviderPageGUI extends JFrame {
             listPanel.add(labels[i]);
         }
 
-        MouseListener selectedAccom = new MouseInputAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                if(e.getClickCount()>=1)
-                {
-                    String selectedItem= jList.getSelectedValue();
-                    //selectedItem.split("#");
-                    if(selectedItem!=null)
-                    {
-                        String id=selectedItem.replaceFirst("Accommodation #","");
-                        int accomID=Integer.parseInt(id);
-                        Accommodation accom=provider.searchAccom(accomID,accomDB);
-                        showInformation(accom,labels);
 
-                    }
+
+        jList.addListSelectionListener(new ListSelectionListener() {
+            @Override
+            public void valueChanged(ListSelectionEvent e) {
+                String selectedItem= jList.getSelectedValue();
+                //selectedItem.split("#");
+                if(selectedItem!=null)
+                {
+                    String id=selectedItem.replaceFirst("Accommodation #","");
+                    int accomID=Integer.parseInt(id);
+                    Accommodation accom=provider.searchAccom(accomID,accomDB);
+                    showInformation(accom,labels);
+
                 }
+
             }
-        };
+        });
 
 
         searchButton.addActionListener(new ActionListener() {
@@ -181,7 +198,6 @@ public class ProviderPageGUI extends JFrame {
             }
         });
 
-        jList.addMouseListener(selectedAccom);
         panel.setBackground(Color.getHSBColor(172, 80, 67));
         this.setVisible(true);
     }
@@ -199,31 +215,11 @@ public class ProviderPageGUI extends JFrame {
     }
 
 
-    public void initSplitPane(AccomDatabase accomDB,Provider provider)
+    public void initSplitPane(AccomDatabase accomDB,Provider provider,DefaultListModel<String> l1)
     {
-
-
-        DefaultListModel<String> l1 = new DefaultListModel<>();
-
         for (Accommodation accom : accomDB.searchAccomProvider(provider.getUsername())) {
             l1.addElement("Accommodation #"+ accom.getId());
         }
-
-        jList=new JList<>(l1);
-        jList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        JScrollPane scrollPane= new JScrollPane();
-        scrollPane.setViewportView(jList);
-        jList.setLayoutOrientation(JList.VERTICAL);
-        listPanel = new JPanel();
-        GridLayout grid = new GridLayout(11, 2, 20, 10);
-        listPanel.setLayout(grid);
-
-        splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,scrollPane,listPanel);
-        splitPane.setPreferredSize(new Dimension(700,400));
-        panel.add(splitPane);
-
-
-        //splitPaneFlag=true;
     }
 
     public void showInformation(Accommodation accom, JLabel[] labels)

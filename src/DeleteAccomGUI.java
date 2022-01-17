@@ -56,9 +56,15 @@ public class DeleteAccomGUI extends JDialog {
                                 int choice = JOptionPane.showConfirmDialog(null,"Are you sure you want to delete this accommodation?","Confirmation",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
                                 if(choice==JOptionPane.YES_OPTION)
                                 {
-                                    JOptionPane.showMessageDialog(null, "Your accommodation has been successfully deleted!", "Successful Delete", JOptionPane.INFORMATION_MESSAGE);
-                                    accomDB.write();
-                                    closeDeleteAccDial();
+                                    if(provider.deleteAccom(anId,accomDB))
+                                    {
+                                        JOptionPane.showMessageDialog(null, "Your accommodation has been successfully deleted!", "Successful Delete", JOptionPane.INFORMATION_MESSAGE);
+                                        accomDB.write();
+                                        closeDeleteAccDial();
+                                    }
+                                    else {
+                                        JOptionPane.showMessageDialog(null, "This accommodation is currently reserved!", "Error!", JOptionPane.ERROR_MESSAGE);
+                                    }
                                 }
 
                             } else {
