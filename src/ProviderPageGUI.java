@@ -106,11 +106,6 @@ public class ProviderPageGUI extends JFrame {
         panel.add(splitPane);
 
 
-
-
-        panel.add(splitPane);
-
-
         addAc.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {

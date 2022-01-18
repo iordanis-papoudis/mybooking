@@ -1,0 +1,191 @@
+import javax.swing.*;
+import javax.swing.event.ListSelectionEvent;
+import javax.swing.event.ListSelectionListener;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.time.format.DateTimeFormatter;
+
+public class AdminPageGUI extends JFrame {
+
+    JMenuBar menuBar;
+    JMenu menu1;
+
+    public AdminPageGUI(Admin admin, AccomDatabase accomDB, UserDatabase userDB) {
+        setTitle("Administrator");
+        Toolkit t = Toolkit.getDefaultToolkit();
+        Dimension d = t.getScreenSize();
+        this.setSize(d.width, d.height);
+        this.setLocationRelativeTo(null);
+        setResizable(true);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+
+        menuBar = new JMenuBar();
+        menu1=new JMenu("Accommodations");
+        menuBar.add(menu1);
+
+        JMenuItem searcnAcc = new JMenuItem("Search Accommodation");
+        JMenuItem displayAllAcc= new JMenuItem("Display All Accommodations");
+        JMenuItem displayResAccom= new JMenuItem("Display Reserved Accommodations");
+
+        menu1.add(searcnAcc);
+        menu1.add(displayAllAcc);
+        menu1.add(displayResAccom);
+
+        setJMenuBar(menuBar);
+
+        JPanel panel = new JPanel();
+        this.add(panel);
+        FlowLayout layout = new FlowLayout();
+        layout.setHgap(1000);
+        layout.setVgap(30);
+        layout.setAlignment(FlowLayout.CENTER);
+
+        panel.setLayout(layout);
+
+        JPanel searchPanel =new JPanel();
+        //searchPanel.setPreferredSize(new Dimension(600,40));
+        panel.add(searchPanel);
+
+        JLabel searchLabel=new JLabel("Search with Username: ");
+        searchPanel.add(searchLabel);
+        JTextField searchBar= new JTextField(10);
+        searchPanel.add(searchBar);
+
+        JButton searchButton= new JButton("Search");
+        searchPanel.add(searchButton);
+
+
+        DefaultListModel<String> l1 = new DefaultListModel<>();
+
+        initSplitPane(userDB,l1);
+
+        JList<String> jList=new JList<>(l1);
+        jList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        JScrollPane scrollPane= new JScrollPane();
+        scrollPane.setViewportView(jList);
+        jList.setLayoutOrientation(JList.VERTICAL);
+
+        JPanel listPanel = new JPanel();
+        GridLayout grid = new GridLayout(4, 2, 20, 10);
+        listPanel.setLayout(grid);
+
+        JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,scrollPane,listPanel);
+        splitPane.setPreferredSize(new Dimension(700,200));
+        panel.add(splitPane);
+
+        JPanel messagePanel = new JPanel();
+        JButton messageButton=new JButton("Send Message");
+        messageButton.setVisible(false);
+        messagePanel.add(messageButton,BorderLayout.CENTER);
+        messagePanel.setPreferredSize(new Dimension(200,30));
+
+
+        JPanel infoPanel= new JPanel();
+        infoPanel.add(listPanel);
+        infoPanel.add(messagePanel);
+        FlowLayout layout1 = new FlowLayout();
+        layout1.setHgap(220);
+        layout1.setVgap(30);
+        layout.setAlignment(FlowLayout.CENTER);
+        infoPanel.setLayout(layout1);
+        infoPanel.setPreferredSize(new Dimension(400,400));
+
+        JLabel[] labels=new JLabel[8];
+
+        for(int i=0;i<8;i++)
+        {
+            labels[i]=new JLabel();
+
+        }
+
+        for(int i=0;i<8;i++)
+        {
+            listPanel.add(labels[i]);
+        }
+
+        searchButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                if (searchBar.getText().isBlank()) {
+                    JOptionPane.showMessageDialog(null, "The search bar has not been filled yet!", "Error!", JOptionPane.ERROR_MESSAGE);
+                } else {
+                    User user1 = admin.searchUser(searchBar.getText(), userDB);
+                    if ( user1!= null) {
+                        jList.setSelectedValue(user1.getUsername(),true);
+                        showInformation(user1,labels);
+                        messageButton.setVisible(true);
+
+
+                    } else {
+                        JOptionPane.showMessageDialog(null, "There is no such registered user!", "Error!", JOptionPane.ERROR_MESSAGE);
+                    }
+                }
+            }
+        });
+
+        jList.addListSelectionListener(new ListSelectionListener() {
+            @Override
+            public void valueChanged(ListSelectionEvent e) {
+                String selectedItem = jList.getSelectedValue();
+                //selectedItem.split("#");
+                if (selectedItem != null) {
+
+                    showInformation(userDB.searchUser(selectedItem), labels);
+                    messageButton.setVisible(true);
+                }
+
+            }
+                });
+
+        panel.setBackground(Color.getHSBColor(172, 80, 67));
+        setVisible(true);
+    }
+
+    public void showInformation(User user, JLabel[] labels)
+    {
+        labels[0].setText("    Type of user: ");
+        labels[1].setText(user.getAuthorization());
+        labels[2].setText("    Location: ");
+        labels[3].setText(user.getLocation());
+        if(user.getAuthorization().equals("Provider")) {
+            Provider provider = (Provider) user;
+            labels[4].setText("    Total Reservations:");
+            labels[5].setText(""+provider.getTotalReservations());
+            labels[6].setText("    Total Cancellations:");
+            labels[7].setText(""+provider.getTotalCancellations());
+        } else {
+            Client client = (Client) user;
+            labels[4].setText("    Current Reservations:");
+            labels[5].setText(""+client.getReservations().size());
+            labels[6].setText("    Total Cancellations:");
+            labels[7].setText(""+client.getCancellations().size());
+        }
+    }
+
+    public void initSplitPane(UserDatabase userDB,DefaultListModel<String> l1)
+    {
+        for (User user : userDB.getUserDB()) {
+            if (!user.getAuthorization().equals("Admin"))
+                l1.addElement(user.getUsername());
+        }
+    }
+
+    public static void main(String[] args){
+        AccomDatabase accomDB = new AccomDatabase();
+        UserDatabase userDB = new UserDatabase();
+        userDB.read();
+        accomDB.read();
+        Client cl = new Client("sada", "1314", "athens");
+        User user2 = userDB.searchUser("admin");
+        Admin admin1 = (Admin) user2;
+        admin1.userLogin(admin1.getUsername(), admin1.getPassword(), userDB);
+        cl.register(userDB, admin1);
+        cl.userLogin("sada", "1314", userDB);
+        cl.reserve(accomDB.searchAccomProvider("BOOKER").get(0), 2);
+        Provider booker = (Provider) userDB.searchUser("BOOKER");
+        booker.setTotalReservations(1);
+        AdminPageGUI a = new AdminPageGUI(admin1, accomDB, userDB);
+    }
+
+}

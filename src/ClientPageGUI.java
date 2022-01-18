@@ -70,7 +70,9 @@ public class ClientPageGUI extends JFrame {
 
         JLabel nameLabel = new JLabel("Username: " +client.getUsername());
         JLabel areaLabel = new JLabel("Location: "+client.getLocation());
-        JLabel ResLabel = new JLabel(" Current Reservations: " +client.getReservations().size());
+        JLabel resLabel = new JLabel(" Current Reservations: " +client.getReservations().size());
+        JLabel cancelLabel = new JLabel(" Cancellations: " +client.getCancellations().size());
+
 
 
         FlowLayout layout = new FlowLayout();
@@ -79,11 +81,14 @@ public class ClientPageGUI extends JFrame {
         layout.setAlignment(FlowLayout.CENTER);
         nameLabel.setFont (new Font(nameLabel.getFont().getName(), Font.PLAIN, nameLabel.getFont().getSize()+20));
         areaLabel.setFont (new Font(areaLabel.getFont().getName(), Font.PLAIN, areaLabel.getFont().getSize()+10));
-        ResLabel.setFont (new Font(ResLabel.getFont().getName(), Font.PLAIN, ResLabel.getFont().getSize()+10));
+        resLabel.setFont (new Font(resLabel.getFont().getName(), Font.PLAIN, resLabel.getFont().getSize()+10));
+        cancelLabel.setFont (new Font(cancelLabel.getFont().getName(), Font.PLAIN, cancelLabel.getFont().getSize()+10));
 
         panel.add(nameLabel);
         panel.add(areaLabel);
-        panel.add(ResLabel);
+        panel.add(resLabel);
+        panel.add(cancelLabel);
+
 
 
         panel.setLayout(layout);
