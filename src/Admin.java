@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 /**
  * This class represents an administrator user of the Booking App.
  * @author G. Bohoris
@@ -122,12 +124,14 @@ public class Admin extends User{
         System.out.println();
     }
 
+
+    //javadoc revision
     /**
      * This method displays every accommodation that is currently reserved.
      * @param accomDB the database where the information of every registered accommodation is stored.
      */
-    public void displayReservedAccommodations(AccomDatabase accomDB) {
-        accomDB.displayReservedAccoms();
+    public ArrayList<Accommodation> getReservedAccommodations(AccomDatabase accomDB) {
+        return accomDB.getReservedAccoms();
     }
 
 }

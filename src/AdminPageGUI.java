@@ -10,6 +10,7 @@ public class AdminPageGUI extends JFrame {
 
     JMenuBar menuBar;
     JMenu menu1;
+    JPanel infoPanel;
 
     public AdminPageGUI(Admin admin, AccomDatabase accomDB, UserDatabase userDB) {
         setTitle("Administrator");
@@ -24,11 +25,32 @@ public class AdminPageGUI extends JFrame {
         menu1=new JMenu("Accommodations");
         menuBar.add(menu1);
 
-        JMenuItem searcnAcc = new JMenuItem("Search Accommodation");
+        JMenuItem searchAcc = new JMenuItem("Search Accommodation");
         JMenuItem displayAllAcc= new JMenuItem("Display All Accommodations");
         JMenuItem displayResAccom= new JMenuItem("Display Reserved Accommodations");
 
-        menu1.add(searcnAcc);
+        searchAcc.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createViewListsGUI(admin,accomDB,userDB,"Search Accommodation");
+            }
+        });
+
+        displayAllAcc.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createViewListsGUI(admin,accomDB,userDB,"Display All Accommodations");
+            }
+        });
+
+        displayResAccom.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createViewListsGUI(admin,accomDB,userDB,"Display Reserved Accommodations");
+            }
+        });
+
+        menu1.add(searchAcc);
         menu1.add(displayAllAcc);
         menu1.add(displayResAccom);
 
@@ -69,19 +91,34 @@ public class AdminPageGUI extends JFrame {
         JPanel listPanel = new JPanel();
         GridLayout grid = new GridLayout(4, 2, 20, 10);
         listPanel.setLayout(grid);
-
-        JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,scrollPane,listPanel);
-        splitPane.setPreferredSize(new Dimension(700,200));
-        panel.add(splitPane);
+        listPanel.setPreferredSize(new Dimension(400,280));
 
         JPanel messagePanel = new JPanel();
         JButton messageButton=new JButton("Send Message");
         messageButton.setVisible(false);
         messagePanel.add(messageButton,BorderLayout.CENTER);
-        messagePanel.setPreferredSize(new Dimension(200,30));
+        messagePanel.setPreferredSize(new Dimension(150,30));
 
+        messageButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) { //check if answer is null (user closed dialog without writing an answer)
+                String  answer= JOptionPane.showInputDialog(null,"Insert your message:","Message",JOptionPane.INFORMATION_MESSAGE);
+               if(answer!=null)
+               {
+                   if(answer.isBlank())
+                   {
+                       JOptionPane.showMessageDialog(null, "The required field must be specified!", "Error!", JOptionPane.ERROR_MESSAGE);
+                   }
+                   else
+                   {
+                       admin.sendMessage(jList.getSelectedValue(),answer,userDB);
+                       JOptionPane.showMessageDialog(null, "Message sent successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
+                   }
+               }
+            }
+        });
 
-        JPanel infoPanel= new JPanel();
+        infoPanel= new JPanel();
         infoPanel.add(listPanel);
         infoPanel.add(messagePanel);
         FlowLayout layout1 = new FlowLayout();
@@ -90,6 +127,15 @@ public class AdminPageGUI extends JFrame {
         layout.setAlignment(FlowLayout.CENTER);
         infoPanel.setLayout(layout1);
         infoPanel.setPreferredSize(new Dimension(400,400));
+
+        JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,scrollPane,infoPanel);
+        splitPane.setPreferredSize(new Dimension(700,400));
+        panel.add(splitPane);
+
+
+
+
+
 
         JLabel[] labels=new JLabel[8];
 
@@ -169,6 +215,14 @@ public class AdminPageGUI extends JFrame {
             if (!user.getAuthorization().equals("Admin"))
                 l1.addElement(user.getUsername());
         }
+    }
+
+    private void createSearchAccomGUI(Admin admin,UserDatabase userDB, AccomDatabase accomDB) {
+        SearchAccomGUI search = new SearchAccomGUI(this, admin, userDB, accomDB);
+    }
+
+    private void createViewListsGUI(Admin admin, AccomDatabase accomDB,UserDatabase userDB,String title) {
+        ViewListsGUI del = new ViewListsGUI(this, accomDB,userDB,admin, title);
     }
 
     public static void main(String[] args){

@@ -42,6 +42,16 @@ public class ClientPageGUI extends JFrame {
         menu2=new JMenu("Your Cancellations");
         menu3=new JMenu("Messages");
 
+        JMenuItem viewMes=new JMenuItem("View Your Messages");
+
+        viewMes.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                createViewMessagesGUI(client,userDB);
+            }
+        });
+
+
         menuBar.add(menu1);
         menuBar.add(menu2);
         menuBar.add(menu3);
@@ -50,19 +60,20 @@ public class ClientPageGUI extends JFrame {
 
         menu1.add(viewRes);
         menu2.add(viewCan);
+        menu3.add(viewMes);
 
         //
         viewRes.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                createViewListsGUI(accomDB,client,"Your Reservations");
+                createViewListsGUI(accomDB,userDB,client,"Your Reservations");
             }
         });
 
         viewCan.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                createViewListsGUI(accomDB,client,"Your Cancellations");
+                createViewListsGUI(accomDB,userDB,client,"Your Cancellations");
             }
         });
 
@@ -206,31 +217,36 @@ public class ClientPageGUI extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 String  answer= JOptionPane.showInputDialog(null,"For how many days do you want to reserve this Accommodation?","Make Reservation",JOptionPane.QUESTION_MESSAGE);
-                if(answer.isBlank())
+                if(answer!=null)
                 {
-                    JOptionPane.showMessageDialog(null, "The required field must be specified!", "Error!", JOptionPane.ERROR_MESSAGE);
-                }
-                else
-                {
-                    try {
-                        int days = Integer.parseInt(answer);
-                        if(client.reserve(acc,days))
-                        {
-                            JOptionPane.showMessageDialog(null, "The reservation has been completed successfully!", "Successful Reservation", JOptionPane.INFORMATION_MESSAGE);
-                            l1.removeElement("Accommodation #"+ acc.getId()+" by " +acc.getProvider().getUsername());
-                            listPanel.setVisible(false);
-                            reserveButton.setVisible(false);
-                        }
-                        else
-                        {
-                            JOptionPane.showMessageDialog(null, "The value is not within the acceptable range!", "Error!", JOptionPane.ERROR_MESSAGE);
-                        }
-                    }
-                    catch (NumberFormatException nfe)
+                    if(answer.isBlank())
                     {
-                        JOptionPane.showMessageDialog(null, "Text field must contain only numbers", "Error!", JOptionPane.ERROR_MESSAGE);
+                        JOptionPane.showMessageDialog(null, "The required field must be specified!", "Error!", JOptionPane.ERROR_MESSAGE);
                     }
+                    else
+                    {
+                        try {
+                            int days = Integer.parseInt(answer);
+                            if(client.reserve(acc,days))
+                            {
+                                JOptionPane.showMessageDialog(null, "The reservation has been completed successfully!", "Successful Reservation", JOptionPane.INFORMATION_MESSAGE);
+                                l1.removeElement("Accommodation #"+ acc.getId()+" by " +acc.getProvider().getUsername());
+                                listPanel.setVisible(false);
+                                reserveButton.setVisible(false);
+                            }
+                            else
+                            {
+                                JOptionPane.showMessageDialog(null, "The value is not within the acceptable range!", "Error!", JOptionPane.ERROR_MESSAGE);
+                            }
+                        }
+                        catch (NumberFormatException nfe)
+                        {
+                            JOptionPane.showMessageDialog(null, "Text field must contain only numbers", "Error!", JOptionPane.ERROR_MESSAGE);
+                        }
+                    }
+
                 }
+
             }
         });
 
@@ -276,9 +292,15 @@ public class ClientPageGUI extends JFrame {
         return search.getSearchResults();
     }
 
-    private void createViewListsGUI(AccomDatabase accomDB,Client client,String title){
-        ViewListsGUI view=new ViewListsGUI(this,accomDB,client,title);
+    private void createViewListsGUI(AccomDatabase accomDB,UserDatabase userDB,Client client,String title){
+        ViewListsGUI view=new ViewListsGUI(this,accomDB,userDB,client,title);
     }
+
+    private void createViewMessagesGUI(Client client,UserDatabase userDB)
+    {
+        ViewMessagesGUI mes=new ViewMessagesGUI(this,client,userDB);
+    }
+
 
     public static void main(String[] args){
         AccomDatabase accomDB = new AccomDatabase();

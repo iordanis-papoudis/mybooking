@@ -10,6 +10,7 @@ import java.util.ArrayList;
 public class ViewListsGUI extends JDialog {
 
     Accommodation acc;
+    Client cl;
     JPanel panel;
     JSplitPane splitPane;
     JList<String> jList;
@@ -18,7 +19,7 @@ public class ViewListsGUI extends JDialog {
     JPanel cancelPanel;
     JButton cancelButton;
 
-    public ViewListsGUI (ClientPageGUI c,AccomDatabase accomDB,Client client,String title )
+    public ViewListsGUI (JFrame c,AccomDatabase accomDB,UserDatabase userDB,User user,String title )
     {
         super(c,title,false);
         FlowLayout layout = new FlowLayout();
@@ -33,18 +34,40 @@ public class ViewListsGUI extends JDialog {
         add(panel);
 
 
-        DefaultListModel<String> l1 = new DefaultListModel<>();
-        if(title.equals("Your Reservations"))
+        if(user.getAuthorization().equals("Client"))
         {
-            for (Accommodation accom : client.getReservations()) {
-                if(client.checkDeadline(accom))
-                    l1.addElement("Accommodation #"+ accom.getId() +" by "+accom.getProvider().getUsername());
-            }
+            cl= (Client) user;
         }
-        else
-        {
-            for (Accommodation accom : client.getCancellations() ) {
-                l1.addElement("Accommodation #"+ accom.getId() +" by "+accom.getProvider().getUsername());
+
+        GridLayout grid;
+        int size;
+        DefaultListModel<String> l1 = new DefaultListModel<>();
+        switch (title) {
+            case "Your Reservations" -> {
+                initListElements(cl.getReservations(), l1, cl);
+                grid = new GridLayout(9, 2, 20, 10);
+                size = 18;
+            }
+            case "Your Cancellations" -> {
+                initListElements(cl.getCancellations(), l1);
+                grid = new GridLayout(9, 2, 20, 10);
+                size = 18;
+            }
+            case "Display All Accommodations" -> {
+                initListElements(accomDB.getAccomDB(), l1);
+                grid = new GridLayout(12, 2, 20, 10);
+                size = 24;
+            }
+            case "Display Reserved Accommodations" -> {
+                initListElements(accomDB.getReservedAccoms(), l1);
+                grid = new GridLayout(12, 2, 20, 10);
+                size = 24;
+            }
+            default -> {
+                SearchAccomGUI search=new SearchAccomGUI(c,user,userDB,accomDB);
+                initListElements(search.getSearchResults(),l1);
+                grid = new GridLayout(12, 2, 20, 10);
+                size=24;
             }
         }
 
@@ -56,7 +79,6 @@ public class ViewListsGUI extends JDialog {
         scrollPane.setViewportView(jList);
         jList.setLayoutOrientation(JList.VERTICAL);
         listPanel = new JPanel();
-        GridLayout grid = new GridLayout(9, 2, 20, 10);
         listPanel.setLayout(grid);
         listPanel.setPreferredSize(new Dimension(400,280));
 
@@ -84,15 +106,15 @@ public class ViewListsGUI extends JDialog {
         panel.setBackground(Color.getHSBColor(172, 80, 67));
         panel.add(splitPane);
 
-        JLabel[] labels=new JLabel[18];
+        JLabel[] labels=new JLabel[size];
 
-        for(int i=0;i<18;i++)
+        for(int i=0;i<size;i++) //int size
         {
             labels[i]=new JLabel();
 
         }
 
-        for(int i=0;i<18;i++)
+        for(int i=0;i<size;i++)
         {
             listPanel.add(labels[i]);
         }
@@ -111,7 +133,10 @@ public class ViewListsGUI extends JDialog {
                     for (Accommodation accom : accoms) {
                         if (accom.getId() == accomID) {
                             acc = accom;
-                            showInformation(accom,labels,title);
+                            if(size==18)
+                                showInformation(accom,labels,title);
+                            else
+                                showInformation(accom,labels);
                             break;
                         }
                     }
@@ -125,7 +150,7 @@ public class ViewListsGUI extends JDialog {
                 int  choice= JOptionPane.showConfirmDialog(null,"Are you sure you want to cancel this reservation?","Make Reservation",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
                 if(choice==JOptionPane.YES_OPTION)
                 {
-                    client.cancel(acc);
+                    cl.cancel(acc);
                     l1.removeElement("Accommodation #"+ acc.getId()+" by " +acc.getProvider().getUsername());
                     listPanel.setVisible(false);
                     cancelButton.setVisible(false);
@@ -182,5 +207,72 @@ public class ViewListsGUI extends JDialog {
         }
 
     }
+
+
+    public void showInformation(Accommodation accom, JLabel[] labels)
+    {
+        labels[0].setText("    Accommodation: ");
+        labels[1].setText(""+accom.getId());
+        labels[2].setText("    Provider:");
+        labels[3].setText(accom.getProvider().getUsername());
+        labels[4].setText("    Type: ");
+        labels[5].setText(""+accom.getDescription().toString().replace('_', '-'));
+        labels[6].setText("    Price: ");
+        labels[7].setText(""+accom.getPrice());
+        labels[8].setText("    Square Metres: ");
+        labels[9].setText(""+accom.getSquareMetres());
+        labels[10].setText("    Photos: ");
+        if(accom.hasPhotos())
+            labels[11].setText("Available");
+        else
+            labels[11].setText("Unavailable");
+
+        labels[12].setText("    WiFi: ");
+        if(accom.hasWifi())
+            labels[13].setText("Available");
+        else
+            labels[13].setText("Unavailable");
+
+        labels[14].setText("    Parking Space: ");
+        if(accom.hasParkingSpace())
+            labels[15].setText("Available");
+        else
+            labels[15].setText("Unavailable");
+
+        labels[16].setText("    Availability: ");
+        labels[18].setText("    Current Client: ");
+        labels[20].setText("    Reservation Deadline: ");
+        if(accom.isAvailable())
+        {
+            labels[17].setText("Not Reserved");
+            labels[19].setText("-");
+            labels[21].setText("-");
+        }
+        else
+        {
+            labels[17].setText("Unavailable");
+            labels[19].setText(""+accom.getCurrentClient());
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            labels[21].setText(""+dtf.format(accom.getDeadline()));
+        }
+        labels[22].setText("    Max Days of Reservation: ");
+        labels[23].setText(""+accom.getMaxDays());
+    }
+
+    public void initListElements(ArrayList<Accommodation> accoms,DefaultListModel<String> l1,Client client)
+    {
+        for (Accommodation accom : accoms) {
+            if(client.checkDeadline(accom))
+                l1.addElement("Accommodation #"+ accom.getId() +" by "+accom.getProvider().getUsername());
+        }
+    }
+
+    public void initListElements(ArrayList<Accommodation> accoms,DefaultListModel<String> l1)
+    {
+        for (Accommodation accom : accoms) {
+            l1.addElement("Accommodation #"+ accom.getId() +" by "+accom.getProvider().getUsername());
+        }
+    }
+
 
 }

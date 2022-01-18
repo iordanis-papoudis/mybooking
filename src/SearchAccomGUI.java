@@ -12,7 +12,7 @@ public class SearchAccomGUI extends JDialog {
         return searchResults;
     }
 
-    public SearchAccomGUI(ClientPageGUI c, Client client, UserDatabase userDB, AccomDatabase accomDB) {
+    public SearchAccomGUI(JFrame c, User user1, UserDatabase userDB, AccomDatabase accomDB) {
         super(c, "Search Accommodations", true);
         FlowLayout layout = new FlowLayout();
         layout.setHgap(100);
@@ -166,7 +166,7 @@ public class SearchAccomGUI extends JDialog {
                         description = null;
                     }
 
-                    searchResults = client.searchAccom(photosCheckBox.isSelected(), aPrice, sqM, parkingSpaceCheckBox.isSelected(), wifiCheckBox.isSelected(), areaComboBox.getSelectedItem()+"", someMaxDays, description, accomDB);
+                    searchResults = user1.searchAccom(photosCheckBox.isSelected(), aPrice, sqM, parkingSpaceCheckBox.isSelected(), wifiCheckBox.isSelected(), areaComboBox.getSelectedItem()+"", someMaxDays, description, accomDB);
                     closeSearchAccDial();
                 }catch (NumberFormatException nfe) {
                     JOptionPane.showMessageDialog(null, "Text fields must contain only numbers and the decimal\n    part of the number must be separated with a dot!", "Error!", JOptionPane.ERROR_MESSAGE);

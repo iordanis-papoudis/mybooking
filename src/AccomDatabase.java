@@ -10,6 +10,7 @@ import java.util.ArrayList;
 */
 public class AccomDatabase {
 
+
     ArrayList<Accommodation> accomDB;
 
     /**
@@ -18,6 +19,12 @@ public class AccomDatabase {
 
     public AccomDatabase(){
         accomDB = new ArrayList<>();
+    }
+
+    //javadoc
+
+    public ArrayList<Accommodation> getAccomDB() {
+        return accomDB;
     }
 
     /**
@@ -39,14 +46,18 @@ public class AccomDatabase {
     }
 
 
+    //javadoc revision
+
     /**
      * Method to display all Accommodations in the database that are currently reserved by Clients.
      */
-    public void displayReservedAccoms() {
+    public ArrayList<Accommodation> getReservedAccoms() {
+        ArrayList<Accommodation> reservedAccoms=new ArrayList<>();
         for (Accommodation accom : accomDB) {
             if (!accom.isAvailable())
-            accom.displayAccom();
+                reservedAccoms.add(accom);
         }
+        return reservedAccoms;
     }
 
     /**
