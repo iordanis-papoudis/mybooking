@@ -65,21 +65,18 @@ public class UserDatabase {
      * @param password a String that contains a password.
      * @return whether the user has logged in successfully or not.
      */
-    public int login(String username, String password) {
+    public User login(String username, String password) {
         User user = searchUser(username);
         if (user != null) {
             if (user.getPassword().equals(password)) {
-                return 0;
+                user.setLoggedIn(true);
+                return user;
             }
-            System.out.println("Incorrect Password!");
-            System.out.println();
-            return -1;
         }
-        System.out.println("Incorrect Username!");
+        System.out.println("Incorrect Username and/or Password!");
         System.out.println();
-        return -2;
+        return null;
     }
-
 
     public void read()
     {

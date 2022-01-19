@@ -18,11 +18,11 @@ public class BookingApp {
 
 
         Admin admin = new Admin("admin", "1234", userDB);
-        admin.userLogin(admin.getUsername(), admin.getPassword(), userDB);
+        userDB.login(admin.getUsername(), admin.getPassword());
 
         Provider provider1 = new Provider("BOOKER", "123", "Thessaloniki");
         provider1.register(userDB, (Admin)userDB.searchUser("admin"));
-        provider1.userLogin(provider1.getUsername(), provider1.getPassword(), userDB);
+        userDB.login(provider1.getUsername(), provider1.getPassword());
         provider1.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
         accomDB.write();
        // userDB.write();

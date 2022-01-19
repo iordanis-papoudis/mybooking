@@ -4,7 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class LogInGUI extends JDialog{
-    public LogInGUI(HomePageGUI  h, UserDatabase userDB){
+    public LogInGUI(HomePageGUI  h, AccomDatabase accomDB, UserDatabase userDB){
         super(h, "Login", true);
         //setResizable(false);
         FlowLayout layout = new FlowLayout();
@@ -37,8 +37,35 @@ public class LogInGUI extends JDialog{
                     JOptionPane.showMessageDialog(null, "All the fields must be specified!", "Error!", JOptionPane.ERROR_MESSAGE);
                 }
                 else {
-                    User user=new User(usernameText.getText(),psswrd);
-                    int errorCheck=user.userLogin(user.getUsername(), user.getPassword(), userDB);
+                    User user = userDB.login(usernameText.getText(),psswrd);
+                    if (user != null) {
+                        JOptionPane.showMessageDialog(null,"Successful user login!","Success",JOptionPane.INFORMATION_MESSAGE);
+                        switch (user.getAuthorization()) {
+                            case "Provider" -> {
+                                Provider provider = (Provider) user;
+                                ProviderPageGUI p = new ProviderPageGUI(provider, accomDB, userDB);
+                            }
+                            case "Client" -> {
+                                Client client = (Client) user;
+                                ClientPageGUI c = new ClientPageGUI(client, userDB, accomDB);
+                            } default -> {
+                                Admin admin = (Admin) user;
+                                AdminPageGUI a = new AdminPageGUI(admin, accomDB, userDB);
+                            }
+                        }
+                        h.setVisible(false);
+                        closeLogInForm();
+                    } else {
+                        JOptionPane.showMessageDialog(null, "Incorrect Username and/or Password!", "Error!", JOptionPane.ERROR_MESSAGE);
+                    }
+                    /*User user= new User(usernameText.getText(),psswrd);
+                    User user1 = user.userLogin(usernameText.getText(), psswrd, userDB);
+                    user1.getAuthorization()
+                    if (user != null) {
+
+                    }
+                            new User(usernameText.getText(),psswrd);
+                    int errorCheck=
                     if(errorCheck==-1)
                     {
                         JOptionPane.showMessageDialog(null, "Incorrect Password!", "Error!", JOptionPane.ERROR_MESSAGE);
@@ -52,7 +79,7 @@ public class LogInGUI extends JDialog{
                         JOptionPane.showMessageDialog(null,"Successful user login!","Success",JOptionPane.INFORMATION_MESSAGE);
                         closeLogInForm();
                     }
-                    userDB.write();
+                    userDB.write();*/
 
 
                 }

@@ -28,7 +28,7 @@ public class ProviderPageGUI extends JFrame {
         this.setSize(d.width, d.height);
         this.setLocationRelativeTo(null);
         setResizable(true);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         panel=new JPanel();
         this.add(panel);
@@ -117,7 +117,7 @@ public class ProviderPageGUI extends JFrame {
         addAc.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                createAddAccomGUI(provider,accomDB);
+                createAddAccomGUI(provider,userDB, accomDB);
                 l1.removeAllElements();
                 initSplitPane(accomDB,provider,l1);
             }
@@ -205,8 +205,8 @@ public class ProviderPageGUI extends JFrame {
         this.setVisible(true);
     }
 
-    private void createAddAccomGUI(Provider provider, AccomDatabase accomDB) {
-        AddAccomGUI ad = new AddAccomGUI(this, provider, accomDB);
+    private void createAddAccomGUI(Provider provider, UserDatabase userDB, AccomDatabase accomDB) {
+        AddAccomGUI ad = new AddAccomGUI(this, provider, userDB, accomDB);
     }
 
     private void createEditAccomGUI(Provider provider, AccomDatabase accomDB) {
@@ -280,7 +280,7 @@ public class ProviderPageGUI extends JFrame {
 
 
 
-    public static void main(String[] args){
+/*    public static void main(String[] args){
         AccomDatabase accomDB = new AccomDatabase();
         UserDatabase userDB = new UserDatabase();
         userDB.read();
@@ -288,14 +288,14 @@ public class ProviderPageGUI extends JFrame {
         Provider provider= (Provider) userDB.searchUser("BOOKER");
         Admin admin=(Admin)userDB.searchUser("admin");
         provider.register(userDB, admin);
-        provider.userLogin(provider.getUsername(), provider.getPassword(), userDB);
-       admin.userLogin(admin.getUsername(), admin.getPassword(), userDB);
+        userDB.login(provider.getUsername(), provider.getPassword());
+        userDB.login(admin.getUsername(), admin.getPassword());
         for(int i=0;i<19;i++)
         {
-            admin.sendMessage("BOOKER","hi" + i,userDB);
+            admin.sendMessage("BOOKER","hi",userDB);
         }
         //provider.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
         ProviderPageGUI homePage = new ProviderPageGUI(provider,accomDB,userDB);
         accomDB.displayAccoms();
-    }
+    }*/
 }

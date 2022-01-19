@@ -19,7 +19,7 @@ public class AdminPageGUI extends JFrame {
         this.setSize(d.width, d.height);
         this.setLocationRelativeTo(null);
         setResizable(true);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         menuBar = new JMenuBar();
         menu1=new JMenu("Accommodations");
@@ -112,6 +112,7 @@ public class AdminPageGUI extends JFrame {
                    else
                    {
                        admin.sendMessage(jList.getSelectedValue(),answer,userDB);
+                       userDB.write();
                        JOptionPane.showMessageDialog(null, "Message sent successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
                    }
                }
@@ -130,6 +131,7 @@ public class AdminPageGUI extends JFrame {
 
         JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT,scrollPane,infoPanel);
         splitPane.setPreferredSize(new Dimension(700,400));
+        splitPane.setDividerLocation(120);
         panel.add(splitPane);
 
 
@@ -225,7 +227,7 @@ public class AdminPageGUI extends JFrame {
         ViewListsGUI del = new ViewListsGUI(this, accomDB,userDB,admin, title);
     }
 
-    public static void main(String[] args){
+/*    public static void main(String[] args){
         AccomDatabase accomDB = new AccomDatabase();
         UserDatabase userDB = new UserDatabase();
         userDB.read();
@@ -233,13 +235,13 @@ public class AdminPageGUI extends JFrame {
         Client cl = new Client("sada", "1314", "athens");
         User user2 = userDB.searchUser("admin");
         Admin admin1 = (Admin) user2;
-        admin1.userLogin(admin1.getUsername(), admin1.getPassword(), userDB);
+        userDB.login(admin1.getUsername(), admin1.getPassword());
         cl.register(userDB, admin1);
-        cl.userLogin("sada", "1314", userDB);
+        userDB.login("sada", "1314");
         cl.reserve(accomDB.searchAccomProvider("BOOKER").get(0), 2);
         Provider booker = (Provider) userDB.searchUser("BOOKER");
         booker.setTotalReservations(1);
         AdminPageGUI a = new AdminPageGUI(admin1, accomDB, userDB);
-    }
+    }*/
 
 }

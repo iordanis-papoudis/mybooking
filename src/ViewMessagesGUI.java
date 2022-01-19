@@ -19,10 +19,8 @@ public class ViewMessagesGUI extends JDialog {
         add(panel);
 
         DefaultListModel<String> l1 = new DefaultListModel<>();
-        int index;
-        for (String message:user.getMessages()) {
-            index= user.getMessages().indexOf(message)+1;
-            l1.addElement("Message #" +index );
+        for (int i = 1; i < user.getMessages().size(); i++) {
+            l1.addElement("Message #" +i);
         }
 
         JList<String>jList=new JList<>(l1);
@@ -37,6 +35,7 @@ public class ViewMessagesGUI extends JDialog {
 
         JSplitPane splitPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT,scrollPane,listPanel);
         splitPane.setPreferredSize(new Dimension(700,400));
+        splitPane.setDividerLocation(150);
         panel.setBackground(Color.getHSBColor(172, 80, 67));
         panel.add(splitPane);
 

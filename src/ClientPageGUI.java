@@ -32,7 +32,7 @@ public class ClientPageGUI extends JFrame {
         this.setSize(d.width, d.height);
         this.setLocationRelativeTo(null);
         setResizable(true);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
         panel = new JPanel();
         this.add(panel);
@@ -231,6 +231,7 @@ public class ClientPageGUI extends JFrame {
                             {
                                 JOptionPane.showMessageDialog(null, "The reservation has been completed successfully!", "Successful Reservation", JOptionPane.INFORMATION_MESSAGE);
                                 l1.removeElement("Accommodation #"+ acc.getId()+" by " +acc.getProvider().getUsername());
+                                accomDB.write();
                                 listPanel.setVisible(false);
                                 reserveButton.setVisible(false);
                             }
@@ -302,16 +303,16 @@ public class ClientPageGUI extends JFrame {
     }
 
 
-    public static void main(String[] args){
+/*    public static void main(String[] args){
         AccomDatabase accomDB = new AccomDatabase();
         UserDatabase userDB = new UserDatabase();
         userDB.read();
         accomDB.read();
         Client client=new Client("User1","2345","Athens");
         client.register(userDB, (Admin)userDB.searchUser("admin"));
-        client.userLogin(client.getUsername(), client.getPassword(), userDB);
+        userDB.login(client.getUsername(), client.getPassword());
         //provider.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
         ClientPageGUI homePage = new ClientPageGUI(client, userDB, accomDB);
         //accomDB.displayAccoms();
-    }
+    }*/
 }

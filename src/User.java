@@ -15,6 +15,8 @@ public class User implements Serializable {
     private String authorization;
     private final ArrayList<String> messages;
 
+
+
     /**
      * This is the constructor of the class User.
      * @param username the user's username.
@@ -179,18 +181,23 @@ public class User implements Serializable {
         return login;
     }
 
-    /**
+
+    public void setLoggedIn(boolean login) {
+        this.login = login;
+    }
+
+/*    *//**
      * This method implements the log-in function of the Booking App.
      * @param username the username that the user enters to log in.
      * @param password the password that the user enters to log in.
      * @param userDB the database where the information of every registered user is stored.
-     */
-    public int userLogin(String username, String password, UserDatabase userDB) {
-        int errorCheck=userDB.login(username, password);
-        if(errorCheck==0)
+     *//*
+    public User userLogin(String username, String password, UserDatabase userDB) {
+        User user=userDB.login(username, password);
+        if(user != null)
             login =true;
-        return errorCheck;
-    }
+        return user;
+    }*/
 
     /**
      * This method implements the addition of a new message in a user's inbox.

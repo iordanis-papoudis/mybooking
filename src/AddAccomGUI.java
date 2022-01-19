@@ -4,7 +4,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 public class AddAccomGUI  extends JDialog{
-    public AddAccomGUI(ProviderPageGUI p, Provider provider, AccomDatabase accomDB) {
+    public AddAccomGUI(ProviderPageGUI p, Provider provider, UserDatabase userDB, AccomDatabase accomDB) {
         super(p, "Add New Accommodation", true);
 
         FlowLayout layout = new FlowLayout();
@@ -117,6 +117,7 @@ public class AddAccomGUI  extends JDialog{
                             provider.addAccom(photosCheckBox.isSelected(), aPrice, sqMetres, parkingSpaceCheckBox.isSelected(), wifiCheckBox.isSelected(), someMaxDays, description, accomDB);
                             JOptionPane.showMessageDialog(null, "The new accommodation has been successfully added to your accommodation list!", "Successful Addition", JOptionPane.INFORMATION_MESSAGE);
                             accomDB.write();
+                            userDB.write();
                             closeAddAccDial();
 
                         } else {

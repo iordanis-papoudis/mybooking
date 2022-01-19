@@ -152,6 +152,7 @@ public class ViewListsGUI extends JDialog {
                 {
                     cl.cancel(acc);
                     l1.removeElement("Accommodation #"+ acc.getId()+" by " +acc.getProvider().getUsername());
+                    accomDB.write();
                     listPanel.setVisible(false);
                     cancelButton.setVisible(false);
                 }
