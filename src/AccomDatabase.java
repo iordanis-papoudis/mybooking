@@ -21,8 +21,10 @@ public class AccomDatabase {
         accomDB = new ArrayList<>();
     }
 
-    //javadoc
-
+    /**
+     * Getter for the database where registered accommodations are stored.
+     * @return an ArrayList of all the registered accommodations.
+     */
     public ArrayList<Accommodation> getAccomDB() {
         return accomDB;
     }
@@ -35,21 +37,9 @@ public class AccomDatabase {
         accomDB.add(accom);
     }
 
-
     /**
-     * This method displays all Accommodations that have been registered in the database.
-     */
-    public void displayAccoms() {
-        for (Accommodation accom : accomDB) {
-            accom.displayAccom();
-        }
-    }
-
-
-    //javadoc revision
-
-    /**
-     * Method to display all Accommodations in the database that are currently reserved by Clients.
+     * Method that returns a list of all Accommodations in the database that are currently reserved by Clients.
+     * @return An ArrayList of all the reserved accommodations that are registered in the Accommodation Database.
      */
     public ArrayList<Accommodation> getReservedAccoms() {
         ArrayList<Accommodation> reservedAccoms=new ArrayList<>();
@@ -134,6 +124,9 @@ public class AccomDatabase {
     }
 
 
+    /**
+     * Method that reads an ArrayList of Accommodations from a file and adds them to the Accommodation Database.
+     */
     public void read()
     {
         try(ObjectInputStream in=new ObjectInputStream(new FileInputStream("AccomDatabase.bin")))
@@ -148,6 +141,9 @@ public class AccomDatabase {
     }
 
 
+    /**
+     * Method that writes an ArrayList of Accommodations from the Accommodation Database to a file.
+     */
     public void write()
     {
 

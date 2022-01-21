@@ -8,7 +8,20 @@
 ΑΕΜ:3491
 
 
+    USER DATA
+ADMINISTRATOR
+Username        Password
+admin           1234
 
-ℹ Work in groups (two students)  
-ℹ Please insert here your names and IDs (AEM)  
-⚠ Please keep the submission deadline
+CLIENTS
+Username        Password
+Mary            246
+John            my birthday!
+Alex            abc123
+
+PROVIDERS
+Username        Password
+BOOKER          135
+ROOMS TO LET    790
+PATRA HOTEL     159
+LUXURY HOUSES   370

@@ -17,6 +17,7 @@ public class Client extends User{
     private final ArrayList<Accommodation> reservations;
     private final ArrayList<Accommodation> cancellations;
 
+
     /**
      * Constructor
      * @param username The client's username.
@@ -46,7 +47,7 @@ public class Client extends User{
 
     /**
      * Getter for the array that contains the client's cancellations.
-     * @return An array with the client's cancels.
+     * @return An array with the client's cancellations.
      */
 
     public ArrayList<Accommodation> getCancellations() {
@@ -71,6 +72,10 @@ public class Client extends User{
      * unique username to be registered.
      * @param userDB The database where all valid Users are registered.
      * @param admin An admin to check the user's registration form and register them to the database.
+     * @return a code number that shows whether the registration is completed successfully (=0) or, if not, the method
+     * returns a negative number depending on the error, i.e. the given username was already taken (=-1) or the admin was
+     * unable to verify their registration form (=-2).
+     *
      */
 
     public int register(UserDatabase userDB, Admin admin) {
@@ -126,8 +131,6 @@ public class Client extends User{
         return false;
     }
 
-
-
     /**
      * This method checks whether the reservation deadline has been reached for the specified reserved accommodation and
      * if it has indeed been reached it deletes the reservation from the system.
@@ -178,71 +181,4 @@ public class Client extends User{
         return false;
 
     }
-
-
-    /**
-     * Method that displays all of this client's current reservations.
-     */
-
-    public void displayReservations() {
-        for (Accommodation accom : reservations) {
-            accom.displayAccom();
-        }
-    }
-
-
-    /**
-     * Method that displays all of this client's cancellations.
-     */
-
-    public void displayCancels() {
-        for (Accommodation accom : cancellations) {
-            accom.displayAccom();
-        }
-    }
-
-
-    /**
-     * Method that searches for a specific object of Accommodation that the client is currently reserving.
-     * @param provider A string that contains the username of the accommodation's provider.
-     * @param id The identification number of the desired accommodation.
-     * @return The desired accommodation that is currently being reserved by the client.
-     */
-
-   public Accommodation getReservation(String provider,int id)
-    {
-        for (Accommodation accom: reservations) {
-            if(accom.getProvider().getUsername().equals(provider) && accom.getId()==id)
-            {
-                return accom;
-            }
-        }
-        System.out.println("This accommodation has not been reserved");
-        System.out.println();
-        return null;
-    }
-
-
-    /**
-     * Method that searches for a specific object of Accommodation that the client has cancelled in the past.
-     * @param provider A String that contains the username of the accommodation's provider
-     * @param id The identification number of the desired accommodation.
-     * @return The desired accommodation that has been reserved and cancelled by the client in the past.
-     */
-
-    public Accommodation getCancellation(String provider, int id)
-    {
-        for (Accommodation accom: cancellations) {
-            if(accom.getProvider().getUsername().equals(provider) && accom.getId()==id)
-            {
-                return accom;
-            }
-        }
-        System.out.println("This accommodation has not been reserved");
-        System.out.println();
-        return null;
-    }
-
-
-
-}
+  }

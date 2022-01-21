@@ -19,6 +19,10 @@ public class UserDatabase {
         userDB = new ArrayList<>();
     }
 
+    /**
+     * Getter for the database where registered users are stored.
+     * @return an ArrayList of all the registered users.
+     */
     public ArrayList<User> getUserDB() {
         return userDB;
     }
@@ -32,6 +36,10 @@ public class UserDatabase {
         userDB.add(user);
     }
 
+    /**
+     * This method removes a User from the Database.
+     * @param user the user that is about to be removed.
+     */
     public void remove(User user){userDB.remove(user);}
 
     /**
@@ -49,21 +57,10 @@ public class UserDatabase {
     }
 
     /**
-     * This method displays all the registered users.
-     */
-    public void displayUsers () {
-        System.out.println("These are the registered users: ");
-        for (User user : userDB) {
-            System.out.println(user.getUsername());
-        }
-        System.out.println();
-    }
-
-    /**
      * This method implements the log-in function by checking if the given username and password belong to a registered user.
      * @param username a String that contains a username.
      * @param password a String that contains a password.
-     * @return whether the user has logged in successfully or not.
+     * @return the User that has just logged in.
      */
     public User login(String username, String password) {
         User user = searchUser(username);
@@ -78,6 +75,9 @@ public class UserDatabase {
         return null;
     }
 
+    /**
+     * Method that reads an ArrayList of Users from a file and adds them to the User Database.
+     */
     public void read()
     {
         try(ObjectInputStream in=new ObjectInputStream(new FileInputStream("UserDatabase.bin")))
@@ -92,6 +92,9 @@ public class UserDatabase {
     }
 
 
+    /**
+     * Method that writes an ArrayList of Users from the User Database to a file.
+     */
     public void write()
     {
 

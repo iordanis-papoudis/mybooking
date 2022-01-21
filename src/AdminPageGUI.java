@@ -112,7 +112,8 @@ public class AdminPageGUI extends JFrame {
                    }
                    else
                    {
-                       admin.sendMessage(jList.getSelectedValue(),answer,userDB);
+                       User user1 = userDB.searchUser(jList.getSelectedValue());
+                       admin.sendMessage(user1.getUsername(),answer,userDB);
                        userDB.write();
                        JOptionPane.showMessageDialog(null, "Message sent successfully!", "Success", JOptionPane.INFORMATION_MESSAGE);
                    }
@@ -162,7 +163,7 @@ public class AdminPageGUI extends JFrame {
                     User user1 = admin.searchUser(searchBar.getText(), userDB);
                     if ( user1!= null) {
                         jList.setSelectedValue(user1.getUsername(),true);
-                        showInformation(user1,labels);
+                        showInformation(user1,labels, userDB);
                         messageButton.setVisible(true);
 
 
@@ -180,7 +181,7 @@ public class AdminPageGUI extends JFrame {
                 //selectedItem.split("#");
                 if (selectedItem != null) {
 
-                    showInformation(userDB.searchUser(selectedItem), labels);
+                    showInformation(userDB.searchUser(selectedItem), labels, userDB);
                     messageButton.setVisible(true);
                 }
 
@@ -191,7 +192,7 @@ public class AdminPageGUI extends JFrame {
         setVisible(true);
     }
 
-    public void showInformation(User user, JLabel[] labels)
+    public void showInformation(User user, JLabel[] labels, UserDatabase userDB)
     {
         labels[0].setText("    Type of user: ");
         labels[1].setText(user.getAuthorization());
@@ -204,11 +205,15 @@ public class AdminPageGUI extends JFrame {
             labels[6].setText("    Total Cancellations:");
             labels[7].setText(""+provider.getTotalCancellations());
         } else {
-            Client client = (Client) user;
+            //Client client = (Client) user;
+            Client client = (Client) userDB.searchUser(user.getUsername());
+            //userDB.read();
             labels[4].setText("    Current Reservations:");
             labels[5].setText(""+client.getReservations().size());
+           // labels[5].setText(""+client.getNumOfReservations());
             labels[6].setText("    Total Cancellations:");
             labels[7].setText(""+client.getCancellations().size());
+            //labels[7].setText(""+client.getNumOfCancellations());
         }
     }
 

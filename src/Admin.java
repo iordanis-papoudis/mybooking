@@ -21,23 +21,6 @@ public class Admin extends User{
     }
 
     /**
-     * A method that displays every accommodation that is registered in the accommodation database.
-     * @param accomDB the database where the information of every registered Accommodation is stored.
-     */
-    public void displayAccom(AccomDatabase accomDB)
-    {
-        accomDB.displayAccoms();
-    }
-
-    /**
-     * A method that displays an accommodation and its characteristics.
-     * @param accom an accommodation that is to be displayed.
-     */
-    public void displayAccom(Accommodation accom) {
-        accom.displayAccom();
-    }
-
-    /**
      * A method that searches for a user in the user database based on their username.
      * @param username the username of a user.
      * @param userDB the database where the information of every registered user is stored.
@@ -47,16 +30,6 @@ public class Admin extends User{
         return userDB.searchUser(username);
     }
 
-    /**
-     * A method that displays every user that is registered in the user database.
-     * @param userDB the database where the information of every registered user is stored.
-     */
-    public void displayUsers(UserDatabase userDB)
-    {
-        if (this.isLoggedIn()) {
-            userDB.displayUsers();
-        }
-    }
 
     /**
      * A method that checks if a username given at registration already exists, and, if not, gives the administrator's
@@ -99,6 +72,7 @@ public class Admin extends User{
      * @param username the username of the provider / client that the admin wants to message.
      * @param message the text that the admin wants to send to a provider / client.
      * @param userDB the database where the information of every registered user is stored.
+     * @return whether the message was sent successfully or not.
      */
     public boolean sendMessage(String username, String message, UserDatabase userDB)
     {
@@ -119,16 +93,6 @@ public class Admin extends User{
         System.out.println();
         return false;
 
-    }
-
-
-    //javadoc revision
-    /**
-     * This method displays every accommodation that is currently reserved.
-     * @param accomDB the database where the information of every registered accommodation is stored.
-     */
-    public ArrayList<Accommodation> getReservedAccommodations(AccomDatabase accomDB) {
-        return accomDB.getReservedAccoms();
     }
 
 }

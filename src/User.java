@@ -181,23 +181,15 @@ public class User implements Serializable {
         return login;
     }
 
+    /**
+     * Setter that changes the user's state to logged in or logged out.
+     * @param login whether the user is logged in or out.
+     */
 
     public void setLoggedIn(boolean login) {
         this.login = login;
     }
 
-/*    *//**
-     * This method implements the log-in function of the Booking App.
-     * @param username the username that the user enters to log in.
-     * @param password the password that the user enters to log in.
-     * @param userDB the database where the information of every registered user is stored.
-     *//*
-    public User userLogin(String username, String password, UserDatabase userDB) {
-        User user=userDB.login(username, password);
-        if(user != null)
-            login =true;
-        return user;
-    }*/
 
     /**
      * This method implements the addition of a new message in a user's inbox.
@@ -207,18 +199,5 @@ public class User implements Serializable {
     {
         if(message!=null)
             messages.add(message);
-    }
-
-    /**
-     * This method displays all the messages that a user has on their inbox.
-     */
-    public void displayMessages() {
-
-        System.out.println("These are the incoming messages of " + this.getUsername() + ":");
-        System.out.println();
-        for (String s : messages) {
-            System.out.println(s);
-        }
-        System.out.println();
     }
 }

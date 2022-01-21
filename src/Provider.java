@@ -15,7 +15,7 @@
 public class Provider extends User {
 
 
-    private String area;
+    private final String area;
     private int totalReservations;
     private int totalCancellations;
     private int accomCounter;
@@ -38,14 +38,15 @@ public class Provider extends User {
 
     }
 
-
-
     /**
      * This method implements the register function for a Provider. Their information is checked by an admin (who must be
      * logged in the system) who will determine whether to register them to the database or not. Each user must have a
      * unique username to be registered.
      * @param userDB The database where all valid Users are registered.
      * @param admin An admin to check the user's registration form and register them to the database.
+     * @return a code number that shows whether the registration is completed successfully (=0) or, if not, the method
+     * returns a negative number depending on the error, i.e. the given username was already taken (=-1) or the admin
+     * was unable to verify their registration form (=-2).
      */
 
     public int register(UserDatabase userDB, Admin admin) {
@@ -63,26 +64,6 @@ public class Provider extends User {
         System.out.println();
         return -2;
     }
-
-    /**
-     * Method that checks whether the provider's accommodation with the specified identification number is
-     * registered in the database.
-     * @param id The identification number of the desired accommodation that belongs to this provider.
-     * @param accomDB The database where all the accommodations are registered.
-     * @return Whether the desired accommodation is registered in the database or not.
-     */
-
-    public boolean containsAccom(int id, AccomDatabase accomDB) {
-        Accommodation accom = accomDB.searchAccom(id, this.getUsername());
-        if (accom == null) {
-            System.out.println("Accommodation could not be found!");
-            System.out.println();
-            return false;
-        }
-        return true;
-    }
-
-
 
     /**
      * Setter for the total reservations that have been made on this provider's accommodations.
@@ -134,7 +115,10 @@ public class Provider extends User {
         return area;
     }
 
-
+    /**
+     * Getter for the provider's total number of all accommodations they have ever created.
+     * @return The provider's total number of all accommodations they have ever created.
+     */
     public int getAccomCounter() {
         return accomCounter;
     }
@@ -150,6 +134,7 @@ public class Provider extends User {
      * @param maxDays The maximum amount of days this specific accommodation can be reserved for.
      * @param description The type of this specific accommodation.
      * @param accomDB The database where all accommodations are registered.
+     * @return whether the new accommodation has been successfully added to the database.
      */
 
     public boolean addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, int maxDays, Accommodation.AccomType description, AccomDatabase accomDB)
@@ -202,7 +187,7 @@ public class Provider extends User {
     }
 
     /**
-     * Method that deletes an object of accommodation that belongs to this provider.
+     * Method that deletes an object of accommodation that belongs to this provider, only if it is currently available.
      * @param id The identification number of the desired accommodation.
      * @param accomDB The database where all accommodations are registered.
      * @return Whether the specified accommodation has been deleted successfully or not.
@@ -235,21 +220,4 @@ public class Provider extends User {
         System.out.println();
         return null;
     }
-
-
-    /**
-     * Method that displays all accommodations that belong to this provider.
-     * @param accomDB The database where all accommodations are registered.
-     */
-
-    public void displayAccom(AccomDatabase accomDB)
-    {
-        if (accomDB != null) {
-            for (Accommodation accom : accomDB.searchAccomProvider(this.getUsername())) {
-                accom.displayAccom();
-            }
-        }
-    }
-
-
 }
