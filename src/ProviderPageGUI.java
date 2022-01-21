@@ -66,6 +66,8 @@ public class ProviderPageGUI extends JFrame {
         JLabel totalResLabel = new JLabel("Total Reservations: " +provider.getTotalReservations());
         JLabel totalCanLabel = new JLabel("Total Cancellations: " +provider.getTotalCancellations());
 
+        System.out.println(provider.getTotalReservations());
+
 
         FlowLayout layout = new FlowLayout();
         layout.setHgap(1000);

@@ -9,8 +9,7 @@ import java.util.ArrayList;
 
 public class ViewListsGUI extends JDialog {
 
-    Accommodation acc;
-    Client cl;
+    //Client cl;
     JPanel panel;
     JSplitPane splitPane;
     JList<String> jList;
@@ -19,9 +18,9 @@ public class ViewListsGUI extends JDialog {
     JPanel cancelPanel;
     JButton cancelButton;
 
-    public ViewListsGUI (JFrame c,AccomDatabase accomDB,UserDatabase userDB,User user,String title ,JLabel cancelLabel)
+    public ViewListsGUI (JFrame c,AccomDatabase accomDB,UserDatabase userDB,User user,String title ,JLabel [] infoLabels)
     {
-        super(c,title,false);
+        super(c,title,true);
 
         FlowLayout layout = new FlowLayout();
         layout.setHgap(100);
@@ -38,21 +37,23 @@ public class ViewListsGUI extends JDialog {
 
 
 
-        if(user.getAuthorization().equals("Client"))
+       /* if(user.getAuthorization().equals("Client"))
         {
             cl= (Client) user;
-        }
+        }*/
 
         GridLayout grid;
         int size;
         DefaultListModel<String> l1 = new DefaultListModel<>();
         switch (title) {
             case "Your Reservations" -> {
+                Client cl= (Client) user;
                 initListElements(cl.getReservations(), l1, cl);
                 grid = new GridLayout(9, 2, 20, 10);
                 size = 18;
             }
             case "Your Cancellations" -> {
+                Client cl= (Client) user;
                 initListElements(cl.getCancellations(), l1);
                 grid = new GridLayout(9, 2, 20, 10);
                 size = 18;
@@ -115,7 +116,6 @@ public class ViewListsGUI extends JDialog {
         for(int i=0;i<size;i++) //int size
         {
             labels[i]=new JLabel();
-
         }
 
         for(int i=0;i<size;i++)
@@ -136,7 +136,6 @@ public class ViewListsGUI extends JDialog {
                     ArrayList<Accommodation> accoms = accomDB.searchAccomProvider(s[1]);
                     for (Accommodation accom : accoms) {
                         if (accom.getId() == accomID) {
-                            acc = accom;
                             if(size==18)
                                 showInformation(accom,labels,title);
                             else
@@ -154,14 +153,29 @@ public class ViewListsGUI extends JDialog {
                 int  choice= JOptionPane.showConfirmDialog(null,"Are you sure you want to cancel this reservation?","Make Reservation",JOptionPane.YES_NO_OPTION,JOptionPane.WARNING_MESSAGE);
                 if(choice==JOptionPane.YES_OPTION)
                 {
-                    cl.cancel(acc);
-                    l1.removeElement("Accommodation #"+ acc.getId()+" by " +acc.getProvider().getUsername());
+                    Client cl=(Client) user;
 
+                    String selectedItem = jList.getSelectedValue();
+                    String[] s;
+                    s = selectedItem.split(" by ");
+                    s[0] = s[0].replaceFirst("Accommodation #", "");
+                    int accomID = Integer.parseInt(s[0]);
+                    ArrayList<Accommodation> accoms = accomDB.searchAccomProvider(s[1]);
+                    for (Accommodation accom : accoms) {
+                        if (accom.getId() == accomID) {
+                            cl.cancel(accom);
+                            Provider pr= (Provider) userDB.searchUser(s[1]);
+                            pr.setTotalCancellations(pr.getTotalCancellations()+1);
+                            l1.removeElement(selectedItem);
+                            break;
+                        }
+                    }
                     accomDB.write();
                     userDB.write();
                     listPanel.setVisible(false);
                     cancelButton.setVisible(false);
-                    cancelLabel.setText(" Cancellations: " +cl.getCancellations().size());
+                    infoLabels[0].setText(" Current Reservations: " +cl.getReservations().size());
+                    infoLabels[1].setText(" Cancellations: " +cl.getCancellations().size());
                 }
             }
         });
@@ -270,7 +284,7 @@ public class ViewListsGUI extends JDialog {
     public void initListElements(ArrayList<Accommodation> accoms,DefaultListModel<String> l1,Client client)
     {
         for (Accommodation accom : accoms) {
-            if(client.checkDeadline(accom) )
+            if(client.checkDeadline(accom)  )
                 l1.addElement("Accommodation #"+ accom.getId() +" by "+accom.getProvider().getUsername());
         }
     }

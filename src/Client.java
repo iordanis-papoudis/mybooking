@@ -109,7 +109,6 @@ public class Client extends User{
                     LocalDate date2 = now.plusDays(days);
                     accom.setDeadline(date2);
                     reservations.add(accom);
-                    accom.getProvider().setTotalReservations(accom.getProvider().getTotalReservations() + 1);
                     System.out.println("You have reserved this accommodation successfully!");
                     System.out.println();
                     return true;
@@ -168,9 +167,9 @@ public class Client extends User{
             accom.setCurrentClient(null);
             accom.setDeadline(null);
             cancellations.add(accom);
-            accom.getProvider().setTotalCancellations(accom.getProvider().getTotalCancellations()+1);
             reservations.remove(accom);
             System.out.println("This reservation has been canceled successfully!");
+
             System.out.println();
             return true;
         }

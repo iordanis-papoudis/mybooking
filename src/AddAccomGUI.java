@@ -117,7 +117,9 @@ public class AddAccomGUI  extends JDialog{
                             provider.addAccom(photosCheckBox.isSelected(), aPrice, sqMetres, parkingSpaceCheckBox.isSelected(), wifiCheckBox.isSelected(), someMaxDays, description, accomDB);
                             JOptionPane.showMessageDialog(null, "The new accommodation has been successfully added to your accommodation list!", "Successful Addition", JOptionPane.INFORMATION_MESSAGE);
                             accomDB.write();
+                            accomDB.read();
                             userDB.write();
+                            userDB.read();
                             closeAddAccDial();
 
                         } else {

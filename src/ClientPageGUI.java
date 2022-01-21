@@ -10,7 +10,7 @@ import java.util.ArrayList;
 public class ClientPageGUI extends JFrame {
 
     JPanel panel;
-    JLabel cancelLabel;
+    JLabel [] infoLabels;
     JMenuBar menuBar;
     JMenu menu1;
     JMenu menu2;
@@ -24,7 +24,6 @@ public class ClientPageGUI extends JFrame {
     JPanel searchPanel;
     ArrayList<Accommodation> searchResults;
     JPanel searchResultsPanel;
-    Accommodation acc;
 
     public ClientPageGUI(Client client, UserDatabase userDB, AccomDatabase accomDB) {
         setTitle("Your Page");
@@ -69,12 +68,19 @@ public class ClientPageGUI extends JFrame {
         JLabel nameLabel = new JLabel("Username: " +client.getUsername());
         JLabel areaLabel = new JLabel("Location: "+client.getLocation());
         JLabel resLabel = new JLabel(" Current Reservations: " +client.getReservations().size());
-        cancelLabel = new JLabel(" Cancellations: " +client.getCancellations().size());
+        JLabel cancelLabel = new JLabel(" Cancellations: " +client.getCancellations().size());
+        infoLabels=new JLabel[2];
+        infoLabels[0]=resLabel;
+        infoLabels[1]=cancelLabel;
         //
         viewRes.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
                 createViewListsGUI(accomDB,userDB,client,"Your Reservations");
+                accomDB.write();
+                accomDB.read();
+                userDB.write();
+                userDB.read();
             }
         });
 
@@ -161,24 +167,6 @@ public class ClientPageGUI extends JFrame {
         panel.setBackground(Color.getHSBColor(172, 80, 67));
         panel.add(splitPane);
 
-        searchButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                searchResults = createSearchAccomGUI(client, userDB, accomDB);
-                if (searchResults != null) {            //addElement στο Default List Model και όλα τα υπόλοιπα να γίνονται απ' έξω (αρχικοποιήσεις, κ.τ.λ.)
-                    resultsLabel.setText("Your search came up with "+searchResults.size()+" result(s).");
-                    l1.removeAllElements();
-                    for (Accommodation accom : searchResults) {
-                        l1.addElement("Accommodation #"+accom.getId()+" by "+accom.getProvider().getUsername());
-                    }
-
-
-                } else {
-                    resultsLabel.setText("No results found.");
-                }
-            }
-        });
-
         JLabel[] labels=new JLabel[18];
 
         for(int i=0;i<18;i++)
@@ -192,11 +180,33 @@ public class ClientPageGUI extends JFrame {
             listPanel.add(labels[i]);
         }
 
+        searchButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                searchResults = createSearchAccomGUI(client, userDB, accomDB);
+                if (searchResults != null) {
+                    resultsLabel.setText("Your search came up with "+searchResults.size()+" result(s).");
+                    reserveButton.setVisible(false);
+                    listPanel.setVisible(false);
+                    l1.removeAllElements();
+
+
+                    for (Accommodation accom : searchResults) {
+                        l1.addElement("Accommodation #"+accom.getId()+" by "+accom.getProvider().getUsername());
+                    }
+
+
+                } else {
+                    resultsLabel.setText("No results found.");
+                }
+            }
+        });
+
+
         jList.addListSelectionListener(new ListSelectionListener() {
             @Override
             public void valueChanged(ListSelectionEvent e) {
                 String selectedItem= jList.getSelectedValue();
-                listPanel.setVisible(true);
                 if(selectedItem!=null)
                 {
                     String [] s;
@@ -208,8 +218,10 @@ public class ClientPageGUI extends JFrame {
                     {
                         if (accom.getId()==accomID)
                         {
-                            acc=accom;
+
                             showInformation(accom,labels);
+                            System.out.println(accom.getProvider().getTotalReservations());
+                            listPanel.setVisible(true);
                             reserveButton.setVisible(true);
                             break;
                         }
@@ -233,20 +245,37 @@ public class ClientPageGUI extends JFrame {
                     {
                         try {
                             int days = Integer.parseInt(answer);
-                            if(client.reserve(acc,days))
+                            String selectedItem= jList.getSelectedValue();
+                            String [] s;
+                            s= selectedItem.split(" by ");
+                            s[0]=s[0].replaceFirst("Accommodation #","");
+                            int accomID=Integer.parseInt(s[0]);
+                            ArrayList<Accommodation> accoms= accomDB.searchAccomProvider(s[1]);
+                            for(Accommodation accom: accoms)
                             {
-                                JOptionPane.showMessageDialog(null, "The reservation has been completed successfully!", "Successful Reservation", JOptionPane.INFORMATION_MESSAGE);
-                                l1.removeElement("Accommodation #"+ acc.getId()+" by " +acc.getProvider().getUsername());
-                                resLabel.setText(" Current Reservations: " +client.getReservations().size());
-                                accomDB.write();
-                                userDB.write();
-                                listPanel.setVisible(false);
-                                reserveButton.setVisible(false);
+                                if (accom.getId()==accomID)
+                                {
+                                    if(client.reserve(accom,days))
+                                    {
+                                        Provider pr= (Provider) userDB.searchUser(s[1]);
+                                        pr.setTotalReservations(pr.getTotalReservations()+1);
+                                        JOptionPane.showMessageDialog(null, "The reservation has been completed successfully!", "Successful Reservation", JOptionPane.INFORMATION_MESSAGE);
+                                        l1.removeElement(selectedItem);
+                                        System.out.println(accom.getProvider().getTotalReservations());
+                                        resLabel.setText(" Current Reservations: " +client.getReservations().size());
+                                        accomDB.write();
+                                        userDB.write();
+                                        listPanel.setVisible(false);
+                                        reserveButton.setVisible(false);
+                                    }
+                                    else
+                                    {
+                                        JOptionPane.showMessageDialog(null, "The value is not within the acceptable range!", "Error!", JOptionPane.ERROR_MESSAGE);
+                                    }
+                                    break;
+                                }
                             }
-                            else
-                            {
-                                JOptionPane.showMessageDialog(null, "The value is not within the acceptable range!", "Error!", JOptionPane.ERROR_MESSAGE);
-                            }
+
                         }
                         catch (NumberFormatException nfe)
                         {
@@ -302,7 +331,7 @@ public class ClientPageGUI extends JFrame {
     }
 
     private void createViewListsGUI(AccomDatabase accomDB,UserDatabase userDB,Client client,String title){
-        ViewListsGUI view=new ViewListsGUI(this,accomDB,userDB,client,title,cancelLabel);
+        ViewListsGUI view=new ViewListsGUI(this,accomDB,userDB,client,title,infoLabels);
     }
 
     private void createViewMessagesGUI(Client client,UserDatabase userDB)

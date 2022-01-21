@@ -59,9 +59,10 @@ public class RegisterGUI extends JDialog {
                         else
                         {
                             JOptionPane.showMessageDialog(null,"Successful user registration!","Success",JOptionPane.INFORMATION_MESSAGE);
+                            userDB.write();
+                            userDB.read();
                             closeRegistrationForm();
                         }
-                        userDB.write();
                     }
                 } else {
                     if (usernameText.getText().isBlank() || psswrd.isBlank() || locationText.getText().isBlank()) {
@@ -79,9 +80,10 @@ public class RegisterGUI extends JDialog {
                         else
                         {
                             JOptionPane.showMessageDialog(null,"Successful user registration!","Success",JOptionPane.INFORMATION_MESSAGE);
+                            userDB.write();
+                            userDB.read();
                             closeRegistrationForm();
                         }
-                        userDB.write();
                     }
                 }
             }
