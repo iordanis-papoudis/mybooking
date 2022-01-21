@@ -56,7 +56,6 @@ public class ProviderPageGUI extends JFrame {
         menu1.add(editAc);
         menu1.add(deleteAc);
         menu2.add(viewMes);
-        //menu1.add(searchAc);
 
         setJMenuBar(menuBar);
 
@@ -86,7 +85,6 @@ public class ProviderPageGUI extends JFrame {
         panel.setLayout(layout);
 
         searchPanel =new JPanel();
-        //searchPanel.setPreferredSize(new Dimension(600,40));
         panel.add(searchPanel);
 
         JLabel searchLabel=new JLabel("Input an Accommodation ID: ");
@@ -163,7 +161,6 @@ public class ProviderPageGUI extends JFrame {
             @Override
             public void valueChanged(ListSelectionEvent e) {
                 String selectedItem= jList.getSelectedValue();
-                //selectedItem.split("#");
                 if(selectedItem!=null)
                 {
                     String id=selectedItem.replaceFirst("Accommodation #","");
@@ -281,24 +278,4 @@ public class ProviderPageGUI extends JFrame {
         labels[21].setText(""+accom.getMaxDays());
     }
 
-
-
-/*    public static void main(String[] args){
-        AccomDatabase accomDB = new AccomDatabase();
-        UserDatabase userDB = new UserDatabase();
-        userDB.read();
-        accomDB.read();
-        Provider provider= (Provider) userDB.searchUser("BOOKER");
-        Admin admin=(Admin)userDB.searchUser("admin");
-        provider.register(userDB, admin);
-        userDB.login(provider.getUsername(), provider.getPassword());
-        userDB.login(admin.getUsername(), admin.getPassword());
-        for(int i=0;i<19;i++)
-        {
-            admin.sendMessage("BOOKER","hi",userDB);
-        }
-        //provider.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
-        ProviderPageGUI homePage = new ProviderPageGUI(provider,accomDB,userDB);
-        accomDB.displayAccoms();
-    }*/
 }

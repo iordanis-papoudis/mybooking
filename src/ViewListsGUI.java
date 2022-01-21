@@ -9,7 +9,6 @@ import java.util.ArrayList;
 
 public class ViewListsGUI extends JDialog {
 
-    //Client cl;
     JPanel panel;
     JSplitPane splitPane;
     JList<String> jList;
@@ -33,14 +32,6 @@ public class ViewListsGUI extends JDialog {
         panel=new JPanel();
         add(panel);
 
-
-
-
-
-       /* if(user.getAuthorization().equals("Client"))
-        {
-            cl= (Client) user;
-        }*/
 
         GridLayout grid;
         int size;
@@ -113,7 +104,7 @@ public class ViewListsGUI extends JDialog {
 
         JLabel[] labels=new JLabel[size];
 
-        for(int i=0;i<size;i++) //int size
+        for(int i=0;i<size;i++)
         {
             labels[i]=new JLabel();
         }

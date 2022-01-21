@@ -4,7 +4,7 @@ import javax.swing.event.ListSelectionListener;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.time.format.DateTimeFormatter;
+
 
 public class AdminPageGUI extends JFrame {
 
@@ -66,7 +66,6 @@ public class AdminPageGUI extends JFrame {
         panel.setLayout(layout);
 
         JPanel searchPanel =new JPanel();
-        //searchPanel.setPreferredSize(new Dimension(600,40));
         panel.add(searchPanel);
 
         JLabel searchLabel=new JLabel("Search with Username: ");
@@ -102,7 +101,7 @@ public class AdminPageGUI extends JFrame {
 
         messageButton.addActionListener(new ActionListener() {
             @Override
-            public void actionPerformed(ActionEvent e) { //check if answer is null (user closed dialog without writing an answer)
+            public void actionPerformed(ActionEvent e) {
                 String  answer= JOptionPane.showInputDialog(null,"Insert your message:","Message",JOptionPane.INFORMATION_MESSAGE);
                if(answer!=null)
                {
@@ -205,15 +204,11 @@ public class AdminPageGUI extends JFrame {
             labels[6].setText("    Total Cancellations:");
             labels[7].setText(""+provider.getTotalCancellations());
         } else {
-            //Client client = (Client) user;
             Client client = (Client) userDB.searchUser(user.getUsername());
-            //userDB.read();
             labels[4].setText("    Current Reservations:");
             labels[5].setText(""+client.getReservations().size());
-           // labels[5].setText(""+client.getNumOfReservations());
             labels[6].setText("    Total Cancellations:");
             labels[7].setText(""+client.getCancellations().size());
-            //labels[7].setText(""+client.getNumOfCancellations());
         }
     }
 
@@ -225,29 +220,8 @@ public class AdminPageGUI extends JFrame {
         }
     }
 
-    private void createSearchAccomGUI(Admin admin,UserDatabase userDB, AccomDatabase accomDB) {
-        SearchAccomGUI search = new SearchAccomGUI(this, admin, userDB, accomDB);
-    }
-
     private void createViewListsGUI(Admin admin, AccomDatabase accomDB,UserDatabase userDB,String title) {
         ViewListsGUI del = new ViewListsGUI(this, accomDB,userDB,admin, title,null);
     }
-
-/*    public static void main(String[] args){
-        AccomDatabase accomDB = new AccomDatabase();
-        UserDatabase userDB = new UserDatabase();
-        userDB.read();
-        accomDB.read();
-        Client cl = new Client("sada", "1314", "athens");
-        User user2 = userDB.searchUser("admin");
-        Admin admin1 = (Admin) user2;
-        userDB.login(admin1.getUsername(), admin1.getPassword());
-        cl.register(userDB, admin1);
-        userDB.login("sada", "1314");
-        cl.reserve(accomDB.searchAccomProvider("BOOKER").get(0), 2);
-        Provider booker = (Provider) userDB.searchUser("BOOKER");
-        booker.setTotalReservations(1);
-        AdminPageGUI a = new AdminPageGUI(admin1, accomDB, userDB);
-    }*/
 
 }

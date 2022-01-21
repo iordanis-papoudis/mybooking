@@ -42,7 +42,6 @@ public class ViewMessagesGUI extends JDialog {
         jList.addListSelectionListener(new ListSelectionListener() {
             @Override
             public void valueChanged(ListSelectionEvent e) {
-                //Message #1
                 String selectedItem = jList.getSelectedValue();
 
                 if (selectedItem != null) {

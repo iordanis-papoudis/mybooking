@@ -70,8 +70,6 @@ public class SearchAccomGUI extends JDialog {
 
 
 
-
-
         JLabel photosLabel = new JLabel("Uploaded Photos Available:");
         JLabel priceLabel = new JLabel("Price (in €):");
         JLabel squareMetresLabel = new JLabel("Total Square Metres:");

@@ -6,7 +6,6 @@ import java.awt.event.ActionListener;
 public class LogInGUI extends JDialog{
     public LogInGUI(HomePageGUI  h, AccomDatabase accomDB, UserDatabase userDB){
         super(h, "Login", true);
-        //setResizable(false);
         FlowLayout layout = new FlowLayout();
         layout.setHgap(100);
         layout.setVgap(20);
@@ -15,7 +14,6 @@ public class LogInGUI extends JDialog{
         setSize(400, 300);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-        //pack();
         JLabel username = new JLabel("Username:");
         JLabel password = new JLabel("Password:");
 
@@ -58,29 +56,6 @@ public class LogInGUI extends JDialog{
                     } else {
                         JOptionPane.showMessageDialog(null, "Incorrect Username and/or Password!", "Error!", JOptionPane.ERROR_MESSAGE);
                     }
-                    /*User user= new User(usernameText.getText(),psswrd);
-                    User user1 = user.userLogin(usernameText.getText(), psswrd, userDB);
-                    user1.getAuthorization()
-                    if (user != null) {
-
-                    }
-                            new User(usernameText.getText(),psswrd);
-                    int errorCheck=
-                    if(errorCheck==-1)
-                    {
-                        JOptionPane.showMessageDialog(null, "Incorrect Password!", "Error!", JOptionPane.ERROR_MESSAGE);
-                    }
-                    else if(errorCheck==-2)
-                    {
-                        JOptionPane.showMessageDialog(null, "Incorrect Username!", "Error!", JOptionPane.ERROR_MESSAGE);
-                    }
-                    else
-                    {
-                        JOptionPane.showMessageDialog(null,"Successful user login!","Success",JOptionPane.INFORMATION_MESSAGE);
-                        closeLogInForm();
-                    }
-                    userDB.write();*/
-
 
                 }
             }

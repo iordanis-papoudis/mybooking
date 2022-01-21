@@ -15,7 +15,6 @@ public class EditAccomGUI extends JDialog {
         setSize(400, 550);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-        //pack();
 
         JPanel panel0 = new JPanel();
         JPanel panel1 = new JPanel();

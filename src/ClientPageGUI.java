@@ -116,7 +116,6 @@ public class ClientPageGUI extends JFrame {
         searchResultsPanel = new JPanel();
 
         searchResultsPanel.setBackground(Color.getHSBColor(172, 80, 67));
-        //searchPanel.setPreferredSize(new Dimension(600,40));
         panel.add(searchPanel);
         panel.add(searchResultsPanel);
 
@@ -339,17 +338,4 @@ public class ClientPageGUI extends JFrame {
         ViewMessagesGUI mes=new ViewMessagesGUI(this,client,userDB);
     }
 
-
-/*    public static void main(String[] args){
-        AccomDatabase accomDB = new AccomDatabase();
-        UserDatabase userDB = new UserDatabase();
-        userDB.read();
-        accomDB.read();
-        Client client=new Client("User1","2345","Athens");
-        client.register(userDB, (Admin)userDB.searchUser("admin"));
-        userDB.login(client.getUsername(), client.getPassword());
-        //provider.addAccom(true, 250.0, 10.0, false, true,200, Accommodation.AccomType.APARTMENT, accomDB);
-        ClientPageGUI homePage = new ClientPageGUI(client, userDB, accomDB);
-        //accomDB.displayAccoms();
-    }*/
 }

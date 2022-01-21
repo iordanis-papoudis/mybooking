@@ -6,7 +6,6 @@ import java.awt.event.ActionListener;
 public class RegisterGUI extends JDialog {
     public RegisterGUI(HomePageGUI  h, UserDatabase userDB, Admin admin){
         super(h, "Register", true);
-        //setResizable(false);
         FlowLayout layout = new FlowLayout();
         layout.setHgap(100);
         layout.setVgap(20);
@@ -15,7 +14,6 @@ public class RegisterGUI extends JDialog {
         setSize(400, 400);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-        //pack();
         JLabel username = new JLabel("Username:");
         JLabel password = new JLabel("Password:");
         JLabel location = new JLabel("Location:");
