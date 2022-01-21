@@ -100,28 +100,25 @@ public class Admin extends User{
      * @param message the text that the admin wants to send to a provider / client.
      * @param userDB the database where the information of every registered user is stored.
      */
-    public void sendMessage(String username, String message, UserDatabase userDB)
+    public boolean sendMessage(String username, String message, UserDatabase userDB)
     {
-        if (isLoggedIn()) {
-            User user = userDB.searchUser(username);
-            if (user != null) {
-                if(user instanceof Admin)
-                {
-                    System.out.println("Cannot send message to this user");
-                    System.out.println();
-                    return;
-                }
-                user.addMessage(message);
-                System.out.println("Message sent successfully!");
+        User user = userDB.searchUser(username);
+        if (user != null) {
+            if(user instanceof Admin)
+            {
+                System.out.println("Cannot send message to this user");
                 System.out.println();
-                return;
+                return false;
             }
-            System.out.println("There is no such user!");
+            user.addMessage(message);
+            System.out.println("Message sent successfully!");
             System.out.println();
-            return;
+            return true;
         }
-        System.out.println("This action is restricted only for admins!");
+        System.out.println("There is no such user!");
         System.out.println();
+        return false;
+
     }
 
 

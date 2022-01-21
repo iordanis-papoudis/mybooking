@@ -76,6 +76,7 @@ public class AdminPageGUI extends JFrame {
 
         JButton searchButton= new JButton("Search");
         searchPanel.add(searchButton);
+        searchPanel.setBackground(Color.getHSBColor(172, 80, 67));
 
 
         DefaultListModel<String> l1 = new DefaultListModel<>();
@@ -224,7 +225,7 @@ public class AdminPageGUI extends JFrame {
     }
 
     private void createViewListsGUI(Admin admin, AccomDatabase accomDB,UserDatabase userDB,String title) {
-        ViewListsGUI del = new ViewListsGUI(this, accomDB,userDB,admin, title);
+        ViewListsGUI del = new ViewListsGUI(this, accomDB,userDB,admin, title,null);
     }
 
 /*    public static void main(String[] args){

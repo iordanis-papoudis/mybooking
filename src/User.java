@@ -110,7 +110,7 @@ public class User implements Serializable {
         if(price>0) {
             searchWithPrice(price,accomList);
         }
-        if(!area.isBlank())
+        if(area!=null && !area.isBlank())
         {
             searchWithArea(area,accomList);
         }
@@ -205,7 +205,8 @@ public class User implements Serializable {
      */
     public void addMessage(String message)
     {
-        messages.add(message);
+        if(message!=null)
+            messages.add(message);
     }
 
     /**

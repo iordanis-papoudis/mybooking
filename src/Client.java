@@ -13,7 +13,7 @@ import java.time.LocalDate;
 
 public class Client extends User{
 
-    private String address;
+    private final String address;
     private final ArrayList<Accommodation> reservations;
     private final ArrayList<Accommodation> cancellations;
 
@@ -139,7 +139,7 @@ public class Client extends User{
     public boolean checkDeadline(Accommodation accom)
     {
         LocalDate now=LocalDate.now();
-        if(!accom.getDeadline().isBefore(now)) {
+        if(!accom.getDeadline().isBefore(now) && this.getUsername().equals(accom.getCurrentClient())) {
             System.out.println("This accommodation is still in your reservation list!");
             System.out.println();
             return true;
@@ -162,7 +162,7 @@ public class Client extends User{
 
     public boolean cancel (Accommodation accom)
     {
-        if(accom.getCurrentClient().equals(this.getUsername()))
+        if(this.getUsername().equals(accom.getCurrentClient()))
         {
             accom.setAvailability(true);
             accom.setCurrentClient(null);
@@ -244,22 +244,6 @@ public class Client extends User{
         return null;
     }
 
-    /**
-     * Method that checks whether the given array contains a certain object of Accommodation.
-     * @param provider A string that contains the username of the accommodation's provider.
-     * @param id The identification number of the desired accommodation.
-     * @param accomList An array of accommodations.
-     * @return Whether the given array of accommodations contains the desired accommodation or not.
-     */
 
-    public boolean containsAccom(String provider,int id, ArrayList<Accommodation> accomList) {
-        for (Accommodation accom: accomList) {
-            if(accom.getProvider().getUsername().equals(provider) && accom.getId()==id)
-            {
-                return true;
-            }
-        }
-        return false;
-    }
 
 }

@@ -10,6 +10,7 @@ import java.util.ArrayList;
 public class ClientPageGUI extends JFrame {
 
     JPanel panel;
+    JLabel cancelLabel;
     JMenuBar menuBar;
     JMenu menu1;
     JMenu menu2;
@@ -62,6 +63,13 @@ public class ClientPageGUI extends JFrame {
         menu2.add(viewCan);
         menu3.add(viewMes);
 
+
+        setJMenuBar(menuBar);
+
+        JLabel nameLabel = new JLabel("Username: " +client.getUsername());
+        JLabel areaLabel = new JLabel("Location: "+client.getLocation());
+        JLabel resLabel = new JLabel(" Current Reservations: " +client.getReservations().size());
+        cancelLabel = new JLabel(" Cancellations: " +client.getCancellations().size());
         //
         viewRes.addActionListener(new ActionListener() {
             @Override
@@ -77,12 +85,6 @@ public class ClientPageGUI extends JFrame {
             }
         });
 
-        setJMenuBar(menuBar);
-
-        JLabel nameLabel = new JLabel("Username: " +client.getUsername());
-        JLabel areaLabel = new JLabel("Location: "+client.getLocation());
-        JLabel resLabel = new JLabel(" Current Reservations: " +client.getReservations().size());
-        JLabel cancelLabel = new JLabel(" Cancellations: " +client.getCancellations().size());
 
 
 
@@ -106,14 +108,18 @@ public class ClientPageGUI extends JFrame {
 
         searchPanel =new JPanel();
         searchResultsPanel = new JPanel();
+
+        searchResultsPanel.setBackground(Color.getHSBColor(172, 80, 67));
         //searchPanel.setPreferredSize(new Dimension(600,40));
         panel.add(searchPanel);
         panel.add(searchResultsPanel);
 
         JButton searchButton= new JButton("Search Accommodations");
         searchPanel.add(searchButton);
+        searchPanel.setBackground(Color.getHSBColor(172, 80, 67));
 
         JLabel resultsLabel = new JLabel();
+        resultsLabel.setBackground(Color.getHSBColor(172, 80, 67));
         searchResultsPanel.add(resultsLabel);
         searchResults = new ArrayList<>();
 
@@ -231,7 +237,9 @@ public class ClientPageGUI extends JFrame {
                             {
                                 JOptionPane.showMessageDialog(null, "The reservation has been completed successfully!", "Successful Reservation", JOptionPane.INFORMATION_MESSAGE);
                                 l1.removeElement("Accommodation #"+ acc.getId()+" by " +acc.getProvider().getUsername());
+                                resLabel.setText(" Current Reservations: " +client.getReservations().size());
                                 accomDB.write();
+                                userDB.write();
                                 listPanel.setVisible(false);
                                 reserveButton.setVisible(false);
                             }
@@ -294,7 +302,7 @@ public class ClientPageGUI extends JFrame {
     }
 
     private void createViewListsGUI(AccomDatabase accomDB,UserDatabase userDB,Client client,String title){
-        ViewListsGUI view=new ViewListsGUI(this,accomDB,userDB,client,title);
+        ViewListsGUI view=new ViewListsGUI(this,accomDB,userDB,client,title,cancelLabel);
     }
 
     private void createViewMessagesGUI(Client client,UserDatabase userDB)

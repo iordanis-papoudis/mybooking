@@ -19,9 +19,10 @@ public class ViewListsGUI extends JDialog {
     JPanel cancelPanel;
     JButton cancelButton;
 
-    public ViewListsGUI (JFrame c,AccomDatabase accomDB,UserDatabase userDB,User user,String title )
+    public ViewListsGUI (JFrame c,AccomDatabase accomDB,UserDatabase userDB,User user,String title ,JLabel cancelLabel)
     {
         super(c,title,false);
+
         FlowLayout layout = new FlowLayout();
         layout.setHgap(100);
         layout.setVgap(10);
@@ -32,6 +33,9 @@ public class ViewListsGUI extends JDialog {
         setLocationRelativeTo(null);
         panel=new JPanel();
         add(panel);
+
+
+
 
 
         if(user.getAuthorization().equals("Client"))
@@ -123,8 +127,8 @@ public class ViewListsGUI extends JDialog {
             @Override
             public void valueChanged(ListSelectionEvent e) {
                 String selectedItem = jList.getSelectedValue();
-                listPanel.setVisible(true);
                 if (selectedItem != null) {
+                    listPanel.setVisible(true);
                     String[] s;
                     s = selectedItem.split(" by ");
                     s[0] = s[0].replaceFirst("Accommodation #", "");
@@ -152,9 +156,12 @@ public class ViewListsGUI extends JDialog {
                 {
                     cl.cancel(acc);
                     l1.removeElement("Accommodation #"+ acc.getId()+" by " +acc.getProvider().getUsername());
+
                     accomDB.write();
+                    userDB.write();
                     listPanel.setVisible(false);
                     cancelButton.setVisible(false);
+                    cancelLabel.setText(" Cancellations: " +cl.getCancellations().size());
                 }
             }
         });
@@ -263,7 +270,7 @@ public class ViewListsGUI extends JDialog {
     public void initListElements(ArrayList<Accommodation> accoms,DefaultListModel<String> l1,Client client)
     {
         for (Accommodation accom : accoms) {
-            if(client.checkDeadline(accom))
+            if(client.checkDeadline(accom) )
                 l1.addElement("Accommodation #"+ accom.getId() +" by "+accom.getProvider().getUsername());
         }
     }

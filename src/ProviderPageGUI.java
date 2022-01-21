@@ -94,6 +94,7 @@ public class ProviderPageGUI extends JFrame {
 
         JButton searchButton= new JButton("Search");
         searchPanel.add(searchButton);
+        searchPanel.setBackground(Color.getHSBColor(172, 80, 67));
 
 
         DefaultListModel<String> l1 = new DefaultListModel<>();

@@ -152,22 +152,23 @@ public class Provider extends User {
      * @param accomDB The database where all accommodations are registered.
      */
 
-    public void addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, int maxDays, Accommodation.AccomType description, AccomDatabase accomDB)
+    public boolean addAccom(boolean photos, double price, double squareMetres, boolean parkingSpace, boolean wifi, int maxDays, Accommodation.AccomType description, AccomDatabase accomDB)
     {
         if (this.isLoggedIn()) {
             if(description == null) {
                 System.out.println("You need to specify the type of this accommodation!");
                 System.out.println();
-                return;
+                return false;
             }
             Accommodation accom = new Accommodation(photos, price, squareMetres, parkingSpace, wifi,maxDays, description);
             accom.setProvider(this);
             accom.setId(++accomCounter);
             accomDB.add(accom);
-            return;
+            return true;
         }
         System.out.println("User is not logged in!");
         System.out.println();
+        return false;
     }
 
 
@@ -209,7 +210,7 @@ public class Provider extends User {
 
     public boolean deleteAccom(int id, AccomDatabase accomDB) {
         Accommodation accom = accomDB.searchAccom(id, this.getUsername());
-        if(accom.isAvailable())
+        if(accom!=null && accom.isAvailable() )
         {
             accomDB.remove(accom);
             return true;
