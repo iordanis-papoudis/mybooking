@@ -1,6 +1,8 @@
 # MyBooking
+Java application for booking accommodations
+
 Φοιτητής 1
-Ονοματεπώνυμο: Γεώργιος Μποχώρης
+ Ονοματεπώνυμο: Γεώργιος Μποχώρης
 ΑΕΜ:3924
 
 Φοιτητής 2
