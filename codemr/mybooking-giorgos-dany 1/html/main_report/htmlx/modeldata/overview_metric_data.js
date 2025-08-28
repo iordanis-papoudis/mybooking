@@ -1,0 +1,1 @@
+var CodeMR_ProjectMetrics = {"Project Name":"mybooking-giorgos-dany", "Number of Highly Problematic Classes":0, "Number of Entities":20, "Number of Problematic Classes":0, "Class Lines of Code":1773, "Number of External Packages":28, "Number of Packages":1, "Number of External Entities":163}

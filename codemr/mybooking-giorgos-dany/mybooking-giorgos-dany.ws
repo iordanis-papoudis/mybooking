@@ -1,0 +1,1 @@
+{"MyBooking":{"name":"MyBooking","packages":{"":{"packageName":"","isAll":false,"classes":["LAdmin","LUser","LAccomDatabase","LAccommodation.AccomType","LProvider","LClient","LUserDatabase","LAccommodation","LBookingApp"]}}}}

@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="59779e19-555c-4290-8c16-0d4bbe907aec" name="Default Changelist" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitSEFilterConfiguration">
+    <file-type-list>
+      <filtered-out-file-type name="LOCAL_BRANCH" />
+      <filtered-out-file-type name="REMOTE_BRANCH" />
+      <filtered-out-file-type name="TAG" />
+      <filtered-out-file-type name="COMMIT_BY_MESSAGE" />
+    </file-type-list>
+  </component>
+  <component name="ProjectId" id="21Z3MhUBYAOiD940jIPvBsSFXfX" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">
+    <property name="Downloaded.Files.Path.Enabled" value="true" />
+    <property name="Repository.Attach.Annotations" value="false" />
+    <property name="Repository.Attach.JavaDocs" value="false" />
+    <property name="Repository.Attach.Sources" value="false" />
+    <property name="RunOnceActivity.OpenProjectViewOnStart" value="true" />
+    <property name="RunOnceActivity.ShowReadmeOnStart" value="true" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/../Downloads" />
+    <property name="project.structure.last.edited" value="Modules" />
+    <property name="project.structure.proportion" value="0.15" />
+    <property name="project.structure.side.proportion" value="0.16393442" />
+    <property name="settings.editor.selected.configurable" value="preferences.pluginManager" />
+  </component>
+  <component name="RunManager" selected="Application.HomePageGUI">
+    <configuration name="AdminPageGUI" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="AdminPageGUI" />
+      <module name="MyBooking" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="BookingApp" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="BookingApp" />
+      <module name="MyBooking" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ClientPageGUI" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ClientPageGUI" />
+      <module name="MyBooking" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="HomePageGUI" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="HomePageGUI" />
+      <module name="MyBooking" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="ProviderPageGUI" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="ProviderPageGUI" />
+      <module name="MyBooking" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Application.HomePageGUI" />
+        <item itemvalue="Application.BookingApp" />
+        <item itemvalue="Application.ProviderPageGUI" />
+        <item itemvalue="Application.AdminPageGUI" />
+        <item itemvalue="Application.ClientPageGUI" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="59779e19-555c-4290-8c16-0d4bbe907aec" name="Default Changelist" comment="" />
+      <created>1638134736672</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1638134736672</updated>
+    </task>
+    <task id="LOCAL-00001" summary="test">
+      <created>1638306563894</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1638306563894</updated>
+    </task>
+    <task id="LOCAL-00002" summary="provider, accommodation, accomDB">
+      <created>1638313586922</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1638313586923</updated>
+    </task>
+    <task id="LOCAL-00003" summary="log">
+      <created>1638313705944</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1638313705944</updated>
+    </task>
+    <task id="LOCAL-00004" summary="BookingApp">
+      <created>1638750422253</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1638750422253</updated>
+    </task>
+    <task id="LOCAL-00005" summary="BookingApp">
+      <created>1639008062859</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1639008062860</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Accommodation javadoc">
+      <created>1639098248122</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1639098248122</updated>
+    </task>
+    <task id="LOCAL-00007" summary="Accommodation javadoc">
+      <created>1639098296339</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1639098296339</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Accommodation, User javadoc">
+      <created>1639100703238</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1639100703238</updated>
+    </task>
+    <task id="LOCAL-00009" summary="Accommodation, Admin, User javadoc">
+      <created>1639107131547</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1639107131547</updated>
+    </task>
+    <task id="LOCAL-00010" summary="final javadoc">
+      <created>1639107898766</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1639107898766</updated>
+    </task>
+    <task id="LOCAL-00011" summary="HomePage and Register GUI">
+      <created>1641514857790</created>
+      <option name="number" value="00011" />
+      <option name="presentableId" value="LOCAL-00011" />
+      <option name="project" value="LOCAL" />
+      <updated>1641514857790</updated>
+    </task>
+    <task id="LOCAL-00012" summary="AddAccom &amp; EditAccom GUI">
+      <created>1641860267886</created>
+      <option name="number" value="00012" />
+      <option name="presentableId" value="LOCAL-00012" />
+      <option name="project" value="LOCAL" />
+      <updated>1641860267886</updated>
+    </task>
+    <task id="LOCAL-00013" summary="SearchAccomGUI">
+      <created>1642116231782</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1642116231782</updated>
+    </task>
+    <task id="LOCAL-00014" summary="AdminPageGUI">
+      <created>1642538555259</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1642538555259</updated>
+    </task>
+    <task id="LOCAL-00015" summary="LogInGUI, ViewMessagesGUI">
+      <created>1642628450925</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1642628450925</updated>
+    </task>
+    <task id="LOCAL-00016" summary="Final + README">
+      <created>1642797874747</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1642797874747</updated>
+    </task>
+    <task id="LOCAL-00017" summary="Final version">
+      <created>1642798760174</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1642798760174</updated>
+    </task>
+    <option name="localTasksCounter" value="18" />
+    <servers />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="test" />
+    <MESSAGE value="provider, accommodation, accomDB" />
+    <MESSAGE value="log" />
+    <MESSAGE value="BookingApp" />
+    <MESSAGE value="Accommodation javadoc" />
+    <MESSAGE value="Accommodation, User javadoc" />
+    <MESSAGE value="Accommodation, Admin, User javadoc" />
+    <MESSAGE value="final javadoc" />
+    <MESSAGE value="HomePage and Register GUI" />
+    <MESSAGE value="AddAccom &amp; EditAccom GUI" />
+    <MESSAGE value="SearchAccomGUI" />
+    <MESSAGE value="AdminPageGUI" />
+    <MESSAGE value="LogInGUI, ViewMessagesGUI" />
+    <MESSAGE value="Final + README" />
+    <MESSAGE value="Final version" />
+    <option name="LAST_COMMIT_MESSAGE" value="Final version" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/mybooking_giorgos_dany$HomePageGUI.ic" NAME="HomePageGUI Coverage Results" MODIFIED="1642627035748" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" />
+    <SUITE FILE_PATH="coverage/mybooking_giorgos_dany$ClientPageGUI.ic" NAME="ClientPageGUI Coverage Results" MODIFIED="1642115494337" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" />
+  </component>
+</project>
